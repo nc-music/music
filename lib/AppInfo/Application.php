@@ -30,6 +30,7 @@ use OCA\Music\Service\LibrarySettings;
 use OCA\Music\Service\Scrobbling\AggregateScrobbler;
 use OCA\Music\Service\Scrobbling\ExternalScrobbler;
 use OCA\Music\Service\Scrobbling\IScrobbler;
+use OCA\Music\Service\Scrobbling\ListenBrainzScrobbler;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
@@ -202,6 +203,10 @@ class Application extends App implements IBootstrap {
 		$context->registerService(IScrobbler::class, function () {
 			$scrobblers = $this->get('externalScrobblers');
 			$scrobblers[] = $this->get(TrackBusinessLayer::class);
+			$scrobblers[] = new ListenBrainzScrobbler(
+				$this->get(IConfig::class),
+				$this->get(Logger::class)
+			);
 			return new AggregateScrobbler($scrobblers);
 		});
 	}
