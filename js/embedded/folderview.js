@@ -167,11 +167,11 @@ OCA.Music.FolderView = class {
 	}
 
 	#onShowList() {
-		if (OCA.Files.Sidebar) {
+		if (this.#ncFiles4Sidebar?.available) {
+			this.#ncFiles4Sidebar.open(this.#currentNode, 'music_playlist');
+		} else if (OCA.Files.Sidebar) {
 			OCA.Files.Sidebar.open(this.#currentFile.path + '/' + this.#currentFile.name);
 			OCA.Files.Sidebar.setActiveTab(OCA.Music.playlistTabView.id);
-		} else if (this.#ncFiles4Sidebar?.available) {
-			this.#ncFiles4Sidebar.open(this.#currentNode, 'music_playlist');
 		}
 	}
 

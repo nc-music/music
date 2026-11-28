@@ -60,7 +60,9 @@ import * as playlistTabView from './playlisttabview.js';
 				OCA.Music.folderView.registerToFileActions(OCA.Files.fileActions, sharingToken);
 			}
 
-			playlistTabView.initLegacy(mPlaylistMimes);
+			if (OCA.Music.Utils.ncMajorVersion() < 33) {
+				playlistTabView.initLegacy(mPlaylistMimes);
+			}
 
 			connectPlaylistTabViewEvents(OCA.Music.folderView);
 		});

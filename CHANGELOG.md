@@ -11,6 +11,8 @@
 ### Fixed
 - Translations not shown for languages having a two-part language code. The most notable examples were "zh-CN" (Simplified Chinese) and "de-DE" (German, formal). (since Music v3.2.0)
   [#194](https://github.com/nc-music/music/pull/194) @ashanzzz
+- Playlist tab in the details pane of the Files app not working on NC 35.0.1 and later
+  [#204](https://github.com/nc-music/music/issues/204)
 - Ampache API: [#150](https://github.com/nc-music/music/pull/150) @lachlan-00
   * Property `art` is now always a valid URL like on the original Ampache server, and the clients should use the property `has_art` to tell whether it resolves to a real image
   * Art fetched with the action `get_art` was not cached by the clients, unlike the art fetched from `ampache/image.php`
