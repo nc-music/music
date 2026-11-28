@@ -203,10 +203,7 @@ class Application extends App implements IBootstrap {
 		$context->registerService(IScrobbler::class, function () {
 			$scrobblers = $this->get('externalScrobblers');
 			$scrobblers[] = $this->get(TrackBusinessLayer::class);
-			$scrobblers[] = new ListenBrainzScrobbler(
-				$this->get(IConfig::class),
-				$this->get(Logger::class)
-			);
+			$scrobblers[] = $this->get(ListenBrainzScrobbler::class);
 			return new AggregateScrobbler($scrobblers);
 		});
 	}

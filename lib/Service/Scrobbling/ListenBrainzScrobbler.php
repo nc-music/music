@@ -13,7 +13,10 @@
 namespace OCA\Music\Service\Scrobbling;
 
 use OCA\Music\AppFramework\Core\Logger;
+use OCA\Music\BusinessLayer\AlbumBusinessLayer;
+use OCA\Music\BusinessLayer\ArtistBusinessLayer;
 use OCA\Music\Db\Track;
+use OCA\Music\Utility\ArrayUtil;
 use OCA\Music\Utility\HttpUtil;
 use OCP\IConfig;
 
@@ -22,6 +25,8 @@ class ListenBrainzScrobbler implements IScrobbler {
 	public function __construct(
 		private IConfig $config,
 		private Logger $logger,
+		private AlbumBusinessLayer $albumBusinessLayer,
+		private ArtistBusinessLayer $artistBusinessLayer,
 		private string $hostUrl = 'https://api.listenbrainz.org',
 	) {
 	}
@@ -38,31 +43,41 @@ class ListenBrainzScrobbler implements IScrobbler {
 
 	private function submitListen(string $listenType, Track $track, string $client, ?int $timestamp) : void {
 
-		$token = $this->config->getUserValue($track->getUserId(), 'music', 'listenbrainz.token');
+		$userId = $track->getUserId();
+		$token = $this->config->getUserValue($userId, 'music', 'listenbrainz.token');
 		if (!$token) {
-			$this->logger->debug('ListenBrainz token not set for user ' . $track->getUserId());
+			$this->logger->debug("ListenBrainz token not set for user $userId, skipping scrobble");
 			return;
 		}
+
+		$album = $this->albumBusinessLayer->find($track->getAlbumId(), $userId);
+		$artist = $this->artistBusinessLayer->find($track->getArtistId(), $userId);
 
 		$data = [
 			'listen_type' => $listenType,
 			'payload'     => [
 				[
+					'listened_at'    => $timestamp,
 					'track_metadata' => [
+						'artist_name'     => $track->getArtistName(),
+						'track_name'      => $track->getTitle(),
+						'release_name'    => $track->getAlbumName(),
 						'additional_info' => [
-							'media_player' => $client,
+							'artist_mbids'       => $artist->getMbid() ? [$artist->getMbid()] : null,
+							'release_group_mbid' => $album->getMbidGroup(),
+							'release_mbid'       => $album->getMbid(),
+							'recording_mbid'     => $track->getMbid(),
+							'track_mbid'         => $track->getMbidRelTrack(),
+							'tracknumber'        => $track->getNumber(),
+							'media_player'       => $client,
+							'duration'           => $track->getLength(),
+							'label'              => $track->getRecordLabelName(),
 						],
-						'artist_name'  => $track->getArtistName(),
-						'track_name'   => $track->getTitle(),
-						'release_name' => $track->getAlbumName(),
 					],
 				],
 			],
 		];
-
-		if ($timestamp !== null) {
-			$data['payload'][0]['listened_at'] = $timestamp;
-		}
+		$data = ArrayUtil::rejectRecursive($data, 'is_null');
 
 		$ch = \curl_init($this->hostUrl . '/1/submit-listens');
 		\curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
