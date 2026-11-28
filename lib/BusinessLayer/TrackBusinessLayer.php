@@ -230,7 +230,7 @@ class TrackBusinessLayer extends BusinessLayer implements IScrobbler {
 	 * Update "last played" timestamp and increment the total play count of the track.
 	 * On success, dispatch TrackPlayedEvent to let other apps know about the play.
 	 */
-	public function recordTrackPlayed(Track $track, string $client,?\DateTime $timeOfPlay = null) : void {
+	public function recordTrackPlayed(Track $track, string $client, ?\DateTime $timeOfPlay = null) : void {
 		$timeOfPlay = $timeOfPlay ?? new \DateTime();
 		$userId = $track->getUserId();
 

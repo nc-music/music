@@ -79,7 +79,6 @@ use OCP\AppFramework\Http\Attribute\PublicPage;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\RedirectResponse;
 use OCP\AppFramework\Http\Response;
-use OCP\IConfig;
 use OCP\IL10N;
 use OCP\IRequest;
 use OCP\IURLGenerator;
@@ -1947,7 +1946,7 @@ class AmpacheController extends ApiController {
 	 */
 	private function findEntities(
 			BusinessLayer $businessLayer, ?string $filter, bool $exact,
-			?int $limit = null, ?int $offset = null, ?string $add = null, ?string $update = null
+			?int $limit = null, ?int $offset = null, ?string $add = null, ?string $update = null,
 	) : array {
 		$userId = $this->userId();
 

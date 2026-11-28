@@ -25,7 +25,6 @@ use OCA\Music\Utility\FilesUtil;
 use OCA\Music\Utility\HttpUtil;
 use OCP\Files\File;
 use OCP\Files\Folder;
-use OCP\IConfig;
 
 class PodcastService {
 

@@ -29,7 +29,6 @@ use OCA\Music\Utility\ArrayUtil;
 use OCA\Music\Utility\LocalCacheTrait;
 use OCA\Music\Utility\Random;
 use OCA\Music\Utility\StringUtil;
-use OCA\Music\Utility\Util;
 
 /**
  * @extends BusinessLayer<Album>
