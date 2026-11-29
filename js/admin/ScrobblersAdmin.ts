@@ -5,7 +5,9 @@
  * later. See the COPYING file.
  *
  * @author Matthew Wells
+ * @author Pauli Järvinen <pauli.jarvinen@gmail.com>
  * @copyright Matthew Wells 2026
+ * @copyright Pauli Järvinen 2026
  */
 
 import { escape } from "lodash";
@@ -20,17 +22,42 @@ class ScrobblerAdmin implements MusicAdminSection {
 
 	#identifier: string;
 	#name: string;
+	#use_api_key_and_secret: boolean;
 	#api_key: string;
 	#api_secret: string;
 
 	constructor(data: any) {
 		this.#identifier = data.identifier;
 		this.#name = data.name;
+		this.#use_api_key_and_secret = data.use_api_key_and_secret;
 		this.#api_key = data.api_key;
 		this.#api_secret = data.api_secret;
 	}
 
 	mount(element: HTMLElement) {
+		const containerEl = document.createElement('div');
+		containerEl.classList.add('settings-section');
+		if (this.#use_api_key_and_secret) {
+			containerEl.appendChild(this.#createApiKeyAndSecretForm());
+		} else {
+			containerEl.appendChild(this.#createNoSettingsNote());
+		}
+		element.appendChild(containerEl);
+	}
+
+	#createNoSettingsNote() : HTMLDivElement {
+		const noteEl = document.createElement('div');
+		noteEl.classList.add('scrobbler', this.#identifier);
+		noteEl.insertAdjacentHTML('afterbegin', `
+		<div class="scrobbler-no-settings">
+			<h3>${escape(this.#name)}</h3>
+			<p>${t('music', '{service} does not require any server-wide keys or settings. Each user should set their API token in the Settings view of the Music app.', { service: this.#name })}</p>
+		</div>
+`);
+		return noteEl;
+	}
+
+	#createApiKeyAndSecretForm() : HTMLFormElement {
 		const formEl = document.createElement('form');
 		formEl.classList.add('scrobbler', this.#identifier);
 		formEl.name = this.#identifier;
@@ -39,6 +66,7 @@ class ScrobblerAdmin implements MusicAdminSection {
 		const secretLabel = escape(t('music', 'API Secret'));
 		const serviceLabel = escape(this.#name);
 		const identifierEsc = escape(this.#identifier);
+		
 		formEl.insertAdjacentHTML('afterbegin', `
 		<fieldset>
 			<legend><h3>${serviceLabel}</h3></legend>
@@ -57,11 +85,8 @@ class ScrobblerAdmin implements MusicAdminSection {
 			</div>
 		</fieldset>
 `);
-		const containerEl = document.createElement('div');
-		containerEl.classList.add('settings-section');
-		containerEl.insertAdjacentElement('afterbegin', formEl);
-		element.appendChild(containerEl);
 		this.#attachListener(formEl);
+		return formEl;
 	}
 
 	#attachListener(formEl: HTMLFormElement) {

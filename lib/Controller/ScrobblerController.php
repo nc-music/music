@@ -39,7 +39,12 @@ class ScrobblerController extends Controller {
 		parent::__construct($appName, $request);
 	}
 
-	/** @NoSameSiteCookieRequired */
+	/**
+	 * Callback endpoint used when the scrobbler service requires authorization on their site as part of of the handshake
+	 * to create a session. The service will redirect the user to this endpoint with a token in the query string.
+	 * 
+	 * @NoSameSiteCookieRequired
+	 */
 	#[NoAdminRequired]
 	#[NoCSRFRequired]
 	public function handleToken(?string $serviceIdentifier, ?string $token) : StandaloneTemplateResponse {
@@ -71,7 +76,7 @@ class ScrobblerController extends Controller {
 		}
 
 		try {
-			$scrobbler->generateSession($token ?? '', $this->userId);
+			$scrobbler->createSession($token ?? '', $this->userId);
 			$params['success'] = true;
 			$params['headline'] = $this->l10n->t('All Set!');
 			$params['instructions'] = $this->l10n->t('Your streams will be scrobbled to %s.', [$scrobbler->getName()]);
@@ -88,6 +93,34 @@ class ScrobblerController extends Controller {
 			$response->setParams($params);
 			return $response;
 		}
+	}
+
+	/**
+	 * Endpoint used when the scrobbler service uses a manually entered user token.
+	 */
+	#[NoAdminRequired]
+	#[NoCSRFRequired]
+	public function createSession(?string $serviceIdentifier, ?string $token): JSONResponse {
+		$error = null;
+
+		if (!$this->userId) {
+			$error = $this->l10n->t('Not logged in');
+		} else {
+			$scrobbler = $this->getExternalScrobbler($serviceIdentifier);
+			if (!$scrobbler) {
+				$error = $this->l10n->t('Unknown service %s', [$serviceIdentifier]);
+			} else {
+				try {
+					$scrobbler->createSession($token ?? '', $this->userId);
+				} catch (\Exception $t) {
+					$error = $t->getMessage();
+				}
+			}
+		}
+
+		return ($error === null)
+			? new JSONResponse(['success' => true])
+			: new JSONResponse(['error' => ['message' => $error]]);
 	}
 
 	#[NoAdminRequired]

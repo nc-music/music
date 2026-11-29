@@ -36,14 +36,14 @@ class LastfmScrobbler extends ExternalScrobbler {
 		private string $tokenRequestUrl,
 		string $appName,
 	) {
-		parent::__construct($config, $logger, $crypto, $name, $identifier, $appName);
+		parent::__construct($config, $logger, $crypto, $name, $identifier, $appName, true, false);
 	}
 
 	/**
 	 * @throws \Exception when curl initialization or session key save fails
 	 * @throws ScrobbleServiceException when auth.getSession call fails
 	 */
-	public function generateSession(string $token, string $userId) : void {
+	public function createSession(string $token, string $userId) : void {
 		$xml = $this->execRequest($this->generateMethodParams('auth.getSession', ['token' => $token]));
 
 		$status = (string)$xml['status'];

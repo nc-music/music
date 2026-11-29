@@ -184,6 +184,7 @@ class Application extends App implements IBootstrap {
 
 	private function registerScrobblers(IRegistrationContext $context) : void {
 		$context->registerService('externalScrobblers', fn () => [
+			$this->get(ListenBrainzScrobbler::class),
 			new LastfmScrobbler(
 				$this->get(IConfig::class),
 				$this->get(Logger::class),
@@ -201,7 +202,6 @@ class Application extends App implements IBootstrap {
 		$context->registerService(IScrobbler::class, function () {
 			$scrobblers = $this->get('externalScrobblers');
 			$scrobblers[] = $this->get(TrackBusinessLayer::class);
-			$scrobblers[] = $this->get(ListenBrainzScrobbler::class);
 			return new AggregateScrobbler($scrobblers);
 		});
 	}

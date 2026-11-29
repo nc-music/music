@@ -19,16 +19,26 @@ use OCA\Music\Db\Track;
 use OCA\Music\Utility\ArrayUtil;
 use OCA\Music\Utility\HttpUtil;
 use OCP\IConfig;
+use OCP\Security\ICrypto;
 
-class ListenBrainzScrobbler implements IScrobbler {
+class ListenBrainzScrobbler extends ExternalScrobbler {
 
 	public function __construct(
-		private IConfig $config,
-		private Logger $logger,
+		IConfig $config,
+		Logger $logger,
+		ICrypto $crypto,
+		string $appName,
 		private AlbumBusinessLayer $albumBusinessLayer,
 		private ArtistBusinessLayer $artistBusinessLayer,
 		private string $hostUrl = 'https://api.listenbrainz.org',
 	) {
+		parent::__construct($config, $logger, $crypto, 'ListenBrainz', 'listenbrainz', $appName, false, true);
+	}
+
+	public function createSession(string $token, string $userId) : void {
+		// For ListenBrainz, the token is already provided by the user and does not require any further processing.
+		// We simply store it in the user configuration for future use.
+		$this->saveApiSession($userId, $token);
 	}
 
 	public function recordTrackPlayed(Track $track, string $client, ?\DateTime $timeOfPlay = null) : void {
@@ -44,7 +54,7 @@ class ListenBrainzScrobbler implements IScrobbler {
 	private function submitListen(string $listenType, Track $track, string $client, ?int $timestamp) : void {
 
 		$userId = $track->getUserId();
-		$token = $this->config->getUserValue($userId, 'music', 'listenbrainz.token');
+		$token = $this->getApiSession($userId);
 		if (!$token) {
 			$this->logger->debug("ListenBrainz token not set for user $userId, skipping scrobble");
 			return;

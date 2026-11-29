@@ -27,12 +27,20 @@ abstract class ExternalScrobbler implements IScrobbler {
 		protected string $name,
 		protected string $identifier,
 		protected string $appName,
+		private bool $useApiKeyAndSecret,
+		private bool $manualTokenEntry,
 	) {
 	}
 
-	public function generateSession(string $token, string $userId) : void {
-		throw new \Exception('generateSession() must be implemented by subclasses if supported');
+	public function usesApiKeyAndSecret() : bool {
+		return $this->useApiKeyAndSecret;
 	}
+
+	public function usesManualTokenEntry() : bool {
+		return $this->manualTokenEntry;
+	}
+
+	abstract public function createSession(string $token, string $userId) : void;
 
 	/**
 	 * @throws \InvalidArgumentException
@@ -91,7 +99,7 @@ abstract class ExternalScrobbler implements IScrobbler {
 		return null;
 	}
 
-	public function saveApiSession(string $userId, string $sessionValue) : void {
+	protected function saveApiSession(string $userId, string $sessionValue) : void {
 		try {
 			$encryptedKey = $this->crypto->encrypt(
 				$sessionValue,

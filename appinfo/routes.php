@@ -22,8 +22,9 @@ return ['routes' => [
 	['name' => 'page#index', 'url' => '/ampache',	'verb' => 'GET',	'postfix' => '_ampache'],
 
 	// Scrobbler
-	['name' => 'scrobbler#handleToken', 'url' => '/api/scrobbler/handleToken', 'verb' => 'GET'],
-	['name' => 'scrobbler#clearSession', 'url' => '/api/scrobbler/clearSession', 'verb' => 'POST'],
+	['name' => 'scrobbler#handleToken',		'url' => '/api/scrobbler/handleToken',		'verb' => 'GET'],
+	['name' => 'scrobbler#createSession',	'url' => '/api/scrobbler/createSession',	'verb' => 'POST'],
+	['name' => 'scrobbler#clearSession',	'url' => '/api/scrobbler/clearSession',		'verb' => 'POST'],
 
 	// Log
 	['name' => 'log#log', 'url' => '/api/log', 'verb' => 'POST'],

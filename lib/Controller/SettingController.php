@@ -150,13 +150,14 @@ class SettingController extends Controller {
 	private function getScrobbleAuth(): array {
 		$services = [];
 		foreach ($this->externalScrobblers as $scrobbler) {
-			$tokenRequestUrl = $scrobbler->getTokenRequestUrl();
+			$manualTokenEntry = $scrobbler->usesManualTokenEntry();
 			$services[] = [
-				'service'         => $scrobbler->getName(),
-				'identifier'      => $scrobbler->getIdentifier(),
-				'configured'      => $tokenRequestUrl && $scrobbler->getApiSecret(),
-				'tokenRequestUrl' => $tokenRequestUrl,
-				'hasSession'      => $scrobbler->getApiSession($this->user()) !== null
+				'service'          => $scrobbler->getName(),
+				'identifier'       => $scrobbler->getIdentifier(),
+				'configured'       => $manualTokenEntry || ($scrobbler->getApiKey() && $scrobbler->getApiSecret()),
+				'manualTokenEntry' => $manualTokenEntry,
+				'tokenRequestUrl'  => $scrobbler->getTokenRequestUrl(),
+				'hasSession'       => $scrobbler->getApiSession($this->user()) !== null
 			];
 		}
 
