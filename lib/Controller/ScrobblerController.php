@@ -16,6 +16,7 @@ namespace OCA\Music\Controller;
 
 use OCA\Music\Service\Scrobbling\ExternalScrobbler;
 use OCA\Music\Service\Scrobbling\ScrobbleServiceException;
+use OCA\Music\Utility\ArrayUtil;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
@@ -51,7 +52,7 @@ class ScrobblerController extends Controller {
 			'instructions'        => $this->l10n->t('Please contact your server administrator for assistance.')
 		];
 
-		$response = new StandaloneTemplateResponse($this->appName, 'scrobble-getsession-result', [], 'base');
+		$response = new StandaloneTemplateResponse($this->appName, 'scrobble-getsession-result', [], StandaloneTemplateResponse::RENDER_AS_BASE);
 
 		if (!$this->userId) {
 			$params['getsession_response'] = $this->l10n->t('Not logged in');
@@ -115,11 +116,6 @@ class ScrobblerController extends Controller {
 	}
 
 	private function getExternalScrobbler(?string $serviceIdentifier) : ?ExternalScrobbler {
-		foreach ($this->externalScrobblers as $scrobbler) {
-			if ($scrobbler->getIdentifier() === $serviceIdentifier) {
-				return $scrobbler;
-			}
-		}
-		return null;
+		return ArrayUtil::find($this->externalScrobblers, fn ($s) => $s->getIdentifier() === $serviceIdentifier);
 	}
 }
