@@ -37,7 +37,13 @@ class ListenBrainzScrobbler extends ExternalScrobbler {
 
 	public function createSession(string $token, string $userId) : void {
 		// For ListenBrainz, the token is already provided by the user and does not require any further processing.
-		// We simply store it in the user configuration for future use.
+		// However, we check the validity of the token by making a request to the ListenBrainz API before saving it.
+		$response = $this->execRequest('/1/validate-token', $token);
+		if ($response === null || !isset($response['valid'])) {
+			throw new ScrobbleServiceException('Failure on calling the ListenBrainz API.');
+		} else if ($response['valid'] !== true) {
+			throw new ScrobbleServiceException('Invalid ListenBrainz token provided.');
+		}
 		$this->saveApiSession($userId, $token);
 	}
 
@@ -89,23 +95,34 @@ class ListenBrainzScrobbler extends ExternalScrobbler {
 		];
 		$data = ArrayUtil::rejectRecursive($data, 'is_null');
 
-		$ch = \curl_init($this->hostUrl . '/1/submit-listens');
+		$this->execRequest('/1/submit-listens', $token, $data);
+	}
+
+	private function execRequest(string $endpoint, string $token, ?array $postData = null) : ?array {
+		$ch = \curl_init($this->hostUrl . $endpoint);
 		\curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 		\curl_setopt($ch, CURLOPT_HTTPHEADER, [
 			'Authorization: Token ' . $token,
 			'Content-Type: application/json',
 			HttpUtil::userAgentHeader(),
 		]);
-		\curl_setopt($ch, CURLOPT_POSTFIELDS, \json_encode($data));
+
+		if ($postData !== null) {
+			\curl_setopt($ch, CURLOPT_POSTFIELDS, \json_encode($postData));
+		}
 
 		$response = \curl_exec($ch);
 		if ($response === false) {
-			$this->logger->error('Failed to send scrobble: ' . \curl_error($ch));
+			$this->logger->error("Failed to execute request on endpoint $endpoint: " . \curl_error($ch));
+			return null;
 		} else {
 			$httpCode = \curl_getinfo($ch, CURLINFO_HTTP_CODE);
 			if ($httpCode !== 200) {
-				$this->logger->error("Failed to send scrobble: HTTP $httpCode $response");
+				$this->logger->error("Endpoint $endpoint returned an error: HTTP $httpCode $response");
+				return null;
 			}
 		}
+
+		return \json_decode($response, true);
 	}
 }
