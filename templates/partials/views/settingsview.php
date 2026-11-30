@@ -230,7 +230,7 @@
 			<p ng-show="scrobbler.configured && !scrobbler.hasSession && scrobbler.manualTokenEntry" translate translate-params-service="scrobbler.service">Enter your {{service}} user token to scrobble your streams.</p>
 			<p ng-show="scrobbler.configured && scrobbler.hasSession" translate translate-params-service="scrobbler.service">Your streams will be scrobbled to {{service}}. Click <strong>Disconnect</strong> to stop scrobbling.</p>
 		</div>
-		<input type="text" ng-show="scrobbler.configured && !scrobbler.hasSession && scrobbler.manualTokenEntry"
+		<input type="password" ng-show="scrobbler.configured && !scrobbler.hasSession && scrobbler.manualTokenEntry"
 			ng-model="scrobbler.token" placeholder="{{ 'User token' | translate }}" on-enter="scrobbler.connectScrobbleSession()"/>
 		<button ng-show="scrobbler.configured" ng-disabled="scrobbler.hasSession || (scrobbler.manualTokenEntry && !scrobbler.token)" ng-click="scrobbler.connectScrobbleSession()" translate>Connect</button>
 		<button ng-show="scrobbler.configured" ng-disabled="!scrobbler.hasSession" ng-click="scrobbler.clearScrobbleSession()" translate>Disconnect</button>
