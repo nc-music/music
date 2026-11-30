@@ -223,13 +223,16 @@
 		</div>
 	</div>
 	<div ng-repeat="scrobbler in settings.scrobblers">
-		<h2 translate-params-service="scrobbler.service" translate>{{service}} Integration</h2>
+		<h2 translate-params-service="scrobbler.service" translate>{{service}} integration</h2>
 		<div>
 			<p ng-hide="scrobbler.configured" translate>The server administrator can configure your server for scrobbling, see the <strong>Admin</strong> section below.</p>
-			<p ng-show="scrobbler.configured && !scrobbler.hasSession" translate translate-params-service="scrobbler.service">Click <strong>Connect</strong> to scrobble your streams to {{service}}.</p>
+			<p ng-show="scrobbler.configured && !scrobbler.hasSession && !scrobbler.manualTokenEntry" translate translate-params-service="scrobbler.service">Click <strong>Connect</strong> to scrobble your streams to {{service}}.</p>
+			<p ng-show="scrobbler.configured && !scrobbler.hasSession && scrobbler.manualTokenEntry" translate translate-params-service="scrobbler.service">Enter your {{service}} user token to scrobble your streams.</p>
 			<p ng-show="scrobbler.configured && scrobbler.hasSession" translate translate-params-service="scrobbler.service">Your streams will be scrobbled to {{service}}. Click <strong>Disconnect</strong> to stop scrobbling.</p>
 		</div>
-		<button ng-show="scrobbler.configured" ng-disabled="scrobbler.hasSession" ng-click="scrobbler.generateScrobbleSession()" translate>Connect</button>
+		<input type="password" ng-show="scrobbler.configured && !scrobbler.hasSession && scrobbler.manualTokenEntry"
+			ng-model="scrobbler.token" placeholder="{{ 'User token' | translate }}" on-enter="scrobbler.connectScrobbleSession()"/>
+		<button ng-show="scrobbler.configured" ng-disabled="scrobbler.hasSession || (scrobbler.manualTokenEntry && !scrobbler.token)" ng-click="scrobbler.connectScrobbleSession()" translate>Connect</button>
 		<button ng-show="scrobbler.configured" ng-disabled="!scrobbler.hasSession" ng-click="scrobbler.clearScrobbleSession()" translate>Disconnect</button>
 	</div>
 

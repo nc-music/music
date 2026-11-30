@@ -28,8 +28,9 @@ use OCA\Music\Middleware\SubsonicMiddleware;
 use OCA\Music\Service\CoverService;
 use OCA\Music\Service\LibrarySettings;
 use OCA\Music\Service\Scrobbling\AggregateScrobbler;
-use OCA\Music\Service\Scrobbling\ExternalScrobbler;
 use OCA\Music\Service\Scrobbling\IScrobbler;
+use OCA\Music\Service\Scrobbling\LastfmScrobbler;
+use OCA\Music\Service\Scrobbling\ListenBrainzScrobbler;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
@@ -182,22 +183,21 @@ class Application extends App implements IBootstrap {
 	}
 
 	private function registerScrobblers(IRegistrationContext $context) : void {
-		$context->registerService('externalScrobblers', function () {
-			return [
-				new ExternalScrobbler(
-					$this->get(IConfig::class),
-					$this->get(Logger::class),
-					$this->get(IURLGenerator::class),
-					$this->get(AlbumBusinessLayer::class),
-					$this->get(ICrypto::class),
-					'Last.fm',
-					'lastfm',
-					'http://ws.audioscrobbler.com/2.0/',
-					'http://www.last.fm/api/auth/',
-					$this->get('appName')
-				)
-			];
-		});
+		$context->registerService('externalScrobblers', fn () => [
+			$this->get(ListenBrainzScrobbler::class),
+			new LastfmScrobbler(
+				$this->get(IConfig::class),
+				$this->get(Logger::class),
+				$this->get(IURLGenerator::class),
+				$this->get(AlbumBusinessLayer::class),
+				$this->get(ICrypto::class),
+				'Last.fm',
+				'lastfm',
+				'http://ws.audioscrobbler.com/2.0/',
+				'http://www.last.fm/api/auth/',
+				$this->get('appName')
+			)
+		]);
 
 		$context->registerService(IScrobbler::class, function () {
 			$scrobblers = $this->get('externalScrobblers');

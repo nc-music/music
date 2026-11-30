@@ -22,6 +22,7 @@ use OCA\Music\Service\LibrarySettings;
 use OCA\Music\Service\Scanner;
 use OCA\Music\Service\Scrobbling\ExternalScrobbler;
 use OCA\Music\Utility\AppInfo;
+use OCA\Music\Utility\ArrayUtil;
 use OCA\Music\Utility\StringUtil;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
@@ -149,13 +150,14 @@ class SettingController extends Controller {
 	private function getScrobbleAuth(): array {
 		$services = [];
 		foreach ($this->externalScrobblers as $scrobbler) {
-			$tokenRequestUrl = $scrobbler->getTokenRequestUrl();
+			$manualTokenEntry = $scrobbler->usesManualTokenEntry();
 			$services[] = [
-				'service'         => $scrobbler->getName(),
-				'identifier'      => $scrobbler->getIdentifier(),
-				'configured'      => $tokenRequestUrl && $scrobbler->getApiSecret(),
-				'tokenRequestUrl' => $tokenRequestUrl,
-				'hasSession'      => $scrobbler->getApiSession($this->user()) !== null
+				'service'          => $scrobbler->getName(),
+				'identifier'       => $scrobbler->getIdentifier(),
+				'configured'       => $manualTokenEntry || ($scrobbler->getApiKey() && $scrobbler->getApiSecret()),
+				'manualTokenEntry' => $manualTokenEntry,
+				'tokenRequestUrl'  => $scrobbler->getTokenRequestUrl(),
+				'hasSession'       => $scrobbler->getApiSession($this->user()) !== null
 			];
 		}
 
@@ -165,20 +167,14 @@ class SettingController extends Controller {
 	#[NoCSRFRequired]
 	public function setScrobblerCredentials(string $serviceIdentifier, string $apiKey = '', string $apiSecret = '') : JSONResponse {
 		try {
-			$updated = false;
-			foreach ($this->externalScrobblers as $externalScrobbler) {
-				if ($externalScrobbler->getIdentifier() === $serviceIdentifier) {
-					$externalScrobbler->setApiKey($apiKey);
-					$externalScrobbler->setApiSecret($apiSecret);
-					$updated = true;
-					break;
-				}
-			}
-
-			if (!$updated) {
+			$scrobbler = ArrayUtil::find($this->externalScrobblers, fn ($s) => $s->getIdentifier() === $serviceIdentifier);
+			if (!$scrobbler) {
 				return new JSONResponse([
 					'error' => $this->l10n->t('Could not find Scrobbler with identifier \'%s\'', [$serviceIdentifier])
 				], 404);
+			} else {
+				$scrobbler->setApiKey($apiKey);
+				$scrobbler->setApiSecret($apiSecret);
 			}
 		} catch (HintException $e) {
 			return new JSONResponse([

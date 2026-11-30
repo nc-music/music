@@ -326,12 +326,30 @@ angular.module('Music').controller('SettingsViewController', [
 
 		function setupScrobblerActions(scrobblers) {
 			scrobblers.forEach(function (scrobbler) {
-				scrobbler.generateScrobbleSession = function() {
-					window.open(scrobbler.tokenRequestUrl, '_blank', 'popup,width=600,height=800');
-					const bc = new BroadcastChannel(scrobbler.identifier + '-scrobble-session-result');
-					bc.onmessage = function(e) {
-						$timeout(() => scrobbler.hasSession = e.data);
-					};
+				scrobbler.connectScrobbleSession = function() {
+					if (scrobbler.manualTokenEntry) {
+						const errHandler = function(error) {
+							const errMsg = gettextCatalog.getString('Failed to connect scrobbling session.');
+							OCA.Music.Dialogs.showNotification(errMsg + ' ' + error.message);
+						};
+						Restangular.all('scrobbler/createSession')
+							.post({serviceIdentifier: scrobbler.identifier, token: scrobbler.token})
+							.then((data) => {
+								if (data?.success === true) {
+									scrobbler.hasSession = true;
+								} else {
+									errHandler(data.error);
+								}
+							}, (error) => {
+								errHandler(error);
+							});
+					} else {
+						window.open(scrobbler.tokenRequestUrl, '_blank', 'popup,width=600,height=800');
+						const bc = new BroadcastChannel(scrobbler.identifier + '-scrobble-session-result');
+						bc.onmessage = function(e) {
+							$timeout(() => scrobbler.hasSession = e.data);
+						};
+					}
 				};
 
 				scrobbler.clearScrobbleSession = function() {

@@ -31,10 +31,11 @@ class AdminSettings implements ISettings {
 	public function getForm() {
 		$this->initialState->provideInitialState('scrobblers', \array_map(
 			fn (ExternalScrobbler $scrobbler) => [
-				'identifier' => $scrobbler->getIdentifier(),
-				'name'       => $scrobbler->getName(),
-				'api_key'    => $scrobbler->getApiKey(),
-				'api_secret' => $scrobbler->getApiSecret()
+				'identifier'             => $scrobbler->getIdentifier(),
+				'name'                   => $scrobbler->getName(),
+				'use_api_key_and_secret' => $scrobbler->usesApiKeyAndSecret(),
+				'api_key'                => $scrobbler->getApiKey(),
+				'api_secret'             => $scrobbler->getApiSecret()
 			],
 			$this->externalScrobblers
 		));
