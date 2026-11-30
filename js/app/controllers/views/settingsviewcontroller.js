@@ -328,22 +328,20 @@ angular.module('Music').controller('SettingsViewController', [
 			scrobblers.forEach(function (scrobbler) {
 				scrobbler.connectScrobbleSession = function() {
 					if (scrobbler.manualTokenEntry) {
+						const errHandler = function(error) {
+							const errMsg = gettextCatalog.getString('Failed to connect scrobbling session.');
+							OCA.Music.Dialogs.showNotification(errMsg + ' ' + error.message);
+						};
 						Restangular.all('scrobbler/createSession')
 							.post({serviceIdentifier: scrobbler.identifier, token: scrobbler.token})
 							.then((data) => {
 								if (data?.success === true) {
 									scrobbler.hasSession = true;
 								} else {
-									const errMsg = gettextCatalog.getString('Failed to connect scrobbling session.');
-									OCA.Music.Dialogs.showNotification(
-										errMsg + ' ' + data.error.message
-									);
+									errHandler(data.error);
 								}
 							}, (error) => {
-								const errMsg = gettextCatalog.getString('Failed to connect scrobbling session.');
-								OCA.Music.Dialogs.showNotification(
-									errMsg + ' ' + error.message
-								);
+								errHandler(error);
 							});
 					} else {
 						window.open(scrobbler.tokenRequestUrl, '_blank', 'popup,width=600,height=800');
