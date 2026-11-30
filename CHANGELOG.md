@@ -3,6 +3,8 @@
 ### Added
 - Subsonic API: Proprietary extension `songListsNCM` providing the method `getSongList`
   [#192](https://github.com/nc-music/music/pull/192) @paroj
+- Scrobbling to ListenBrainz
+  [#69](https://github.com/nc-music/music/issues/69)
 
 ### Changed
 - An image file named after an artist no longer doubles as the cover of the album in the same folder, unless the folder has no other image. A rescan is needed for this to take effect on an existing library.
