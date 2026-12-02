@@ -11,7 +11,7 @@ HtmlUtil::addWebpackScript('scrobble_getsession_result');
 HtmlUtil::addWebpackStyle('app');
 
 ?>
-<div id="app-content" class="music-scrobble-getsession-result" data-result="<?= $_['success'] ?>" data-identifier="<?= $_['identifier'] ?>">
+<div id="app-content" class="music-scrobble-getsession-result" data-result="<?= $_['success'] ?>" data-name="<?= $_['name'] ?>" data-identifier="<?= $_['identifier'] ?>">
 	<div class="section">
 		<h2><?php HtmlUtil::p($_['headline']) ?></h2>
 		<div><?php HtmlUtil::p($_['instructions']) ?></div>

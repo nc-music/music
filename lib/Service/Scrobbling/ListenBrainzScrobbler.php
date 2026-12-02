@@ -35,16 +35,19 @@ class ListenBrainzScrobbler extends ExternalScrobbler {
 		parent::__construct($config, $logger, $crypto, 'ListenBrainz', 'listenbrainz', $appName, false, true);
 	}
 
-	public function createSession(string $token, string $userId) : void {
+	public function createSession(string $token, string $userId) : string {
 		// For ListenBrainz, the token is already provided by the user and does not require any further processing.
 		// However, we check the validity of the token by making a request to the ListenBrainz API before saving it.
+		// The validation also gives us the account name associated with the token, which we save for display purposes.
 		$response = $this->execRequest('/1/validate-token', $token);
 		if ($response === null || !isset($response['valid'])) {
 			throw new ScrobbleServiceException('Failure on calling the ListenBrainz API.');
 		} else if ($response['valid'] !== true) {
 			throw new ScrobbleServiceException('Invalid ListenBrainz token provided.');
 		}
-		$this->saveApiSession($userId, $token);
+		$accountName = $response['user_name'] ?? '';
+		$this->saveApiSession($userId, $token, $accountName);
+		return $accountName;
 	}
 
 	public function recordTrackPlayed(Track $track, string $client, ?\DateTime $timeOfPlay = null) : void {

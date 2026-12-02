@@ -337,6 +337,7 @@ angular.module('Music').controller('SettingsViewController', [
 							.then((data) => {
 								if (data?.success === true) {
 									scrobbler.hasSession = true;
+									scrobbler.sessionName = data.name;
 								} else {
 									errHandler(data.error);
 								}
@@ -347,7 +348,10 @@ angular.module('Music').controller('SettingsViewController', [
 						window.open(scrobbler.tokenRequestUrl, '_blank', 'popup,width=600,height=800');
 						const bc = new BroadcastChannel(scrobbler.identifier + '-scrobble-session-result');
 						bc.onmessage = function(e) {
-							$timeout(() => scrobbler.hasSession = e.data);
+							$timeout(() => {
+								scrobbler.hasSession = e.data.success;
+								scrobbler.sessionName = e.data.name;
+							});
 						};
 					}
 				};

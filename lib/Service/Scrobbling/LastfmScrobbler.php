@@ -43,7 +43,7 @@ class LastfmScrobbler extends ExternalScrobbler {
 	 * @throws \Exception when curl initialization or session key save fails
 	 * @throws ScrobbleServiceException when auth.getSession call fails
 	 */
-	public function createSession(string $token, string $userId) : void {
+	public function createSession(string $token, string $userId) : string {
 		$xml = $this->execRequest($this->generateMethodParams('auth.getSession', ['token' => $token]));
 
 		$status = (string)$xml['status'];
@@ -58,8 +58,11 @@ class LastfmScrobbler extends ExternalScrobbler {
 			throw new ScrobbleServiceException($error, $code);
 		}
 		$sessionValue = (string)$xml->session->key;
+		$sessionName = (string)$xml->session->name;
 
-		$this->saveApiSession($userId, $sessionValue);
+		$this->saveApiSession($userId, $sessionValue, $sessionName);
+
+		return $sessionName;
 	}
 
 	public function recordTrackPlayed(Track $track, string $client, ?\DateTime $timeOfPlay = null) : void {

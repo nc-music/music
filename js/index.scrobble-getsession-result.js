@@ -7,13 +7,13 @@
  * @author Matthew Wells
  * @author Pauli Järvinen
  * @copyright Matthew Wells 2025
- * @copyright Pauli Järvinen 2025
+ * @copyright Pauli Järvinen 2025, 2026
  */
 
 window.addEventListener('DOMContentLoaded', () => {
 	const appData = document.querySelector('#app-content')?.dataset;
 	if (appData) {
 		const bc = new BroadcastChannel(appData.identifier + '-scrobble-session-result');
-		bc.postMessage(Boolean(appData.result));
+		bc.postMessage({success: Boolean(appData.result), name: appData.name});
 	}
 });

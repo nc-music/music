@@ -157,7 +157,8 @@ class SettingController extends Controller {
 				'configured'       => $manualTokenEntry || ($scrobbler->getApiKey() && $scrobbler->getApiSecret()),
 				'manualTokenEntry' => $manualTokenEntry,
 				'tokenRequestUrl'  => $scrobbler->getTokenRequestUrl(),
-				'hasSession'       => $scrobbler->getApiSession($this->user()) !== null
+				'hasSession'       => $scrobbler->getApiSession($this->user()) !== null,
+				'sessionName'      => $scrobbler->getApiSessionName($this->user()) ?: $this->l10n->t('(unknown)'),
 			];
 		}
 

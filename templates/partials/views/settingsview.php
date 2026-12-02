@@ -225,10 +225,18 @@
 	<div ng-repeat="scrobbler in settings.scrobblers">
 		<h2 translate-params-service="scrobbler.service" translate>{{service}} integration</h2>
 		<div>
-			<p ng-hide="scrobbler.configured" translate>The server administrator can configure your server for scrobbling, see the <strong>Admin</strong> section below.</p>
-			<p ng-show="scrobbler.configured && !scrobbler.hasSession && !scrobbler.manualTokenEntry" translate translate-params-service="scrobbler.service">Click <strong>Connect</strong> to scrobble your streams to {{service}}.</p>
-			<p ng-show="scrobbler.configured && !scrobbler.hasSession && scrobbler.manualTokenEntry" translate translate-params-service="scrobbler.service">Enter your {{service}} user token to scrobble your streams.</p>
-			<p ng-show="scrobbler.configured && scrobbler.hasSession" translate translate-params-service="scrobbler.service">Your streams will be scrobbled to {{service}}. Click <strong>Disconnect</strong> to stop scrobbling.</p>
+			<p ng-hide="scrobbler.configured" translate>
+				The server administrator can configure your server for scrobbling, see the <strong>Admin</strong> section below.
+			</p>
+			<p ng-show="scrobbler.configured && !scrobbler.hasSession && !scrobbler.manualTokenEntry" translate translate-params-service="scrobbler.service">
+				Click <strong>Connect</strong> to scrobble your streams to {{service}}.
+			</p>
+			<p ng-show="scrobbler.configured && !scrobbler.hasSession && scrobbler.manualTokenEntry" translate translate-params-service="scrobbler.service">
+				Enter your {{service}} user token to scrobble your streams.
+			</p>
+			<p ng-show="scrobbler.configured && scrobbler.hasSession" translate translate-params-service="scrobbler.service" translate-params-account-name="scrobbler.sessionName">
+				Your streamings will be scrobbled to the {{service}} account "{{accountName}}". Click <strong>Disconnect</strong> to stop scrobbling.
+			</p>
 		</div>
 		<input type="password" ng-show="scrobbler.configured && !scrobbler.hasSession && scrobbler.manualTokenEntry"
 			ng-model="scrobbler.token" placeholder="{{ 'User token' | translate }}" on-enter="scrobbler.connectScrobbleSession()"/>
