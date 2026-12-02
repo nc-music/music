@@ -16,6 +16,8 @@
   [#194](https://github.com/nc-music/music/pull/194) @ashanzzz
 - Playlist tab in the details pane of the Files app not working on NC 35.0.1 and later
   [#204](https://github.com/nc-music/music/issues/204)
+- Lots of harmless errors getting logged by PostgreSQL related to the `nowPlaying` key in the table `oc_music_cache`
+  [#205](https://github.com/nc-music/music/issues/205)
 - Ampache API: [#150](https://github.com/nc-music/music/pull/150) @lachlan-00
   * Property `art` is now always a valid URL like on the original Ampache server, and the clients should use the property `has_art` to tell whether it resolves to a real image
   * Art fetched with the action `get_art` was not cached by the clients, unlike the art fetched from `ampache/image.php`

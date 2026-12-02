@@ -282,7 +282,7 @@ class TrackBusinessLayer extends BusinessLayer implements IScrobbler {
 			'timeOfPlay' => ($timeOfPlay ?? new \DateTime())->getTimestamp(),
 			'client'     => $client
 		];
-		$this->cache->set($track->getUserId(), 'nowPlaying', \json_encode($data));
+		$this->cache->set($track->getUserId(), 'nowPlaying', \json_encode($data), true);
 	}
 
 	/**
