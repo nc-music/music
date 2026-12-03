@@ -12,6 +12,8 @@
 - Show the name of the account used with the scrobbling service in the Settings view (old Last.fm sessions have to be reconnected to show this)
 
 ### Fixed
+- Metadata not extracted at all from audio files having the ID3v2.4 frame TIPL or TMCL within an ID3v2.3 tag (as written e.g. by MusicBrainz Picard).
+  Such tracks got their title, artist, and album from the file and folder names. A rescan is needed for this to take effect on an existing library. (since Music v3.2.0)
 - Translations not shown for languages having a two-part language code. The most notable examples were "zh-CN" (Simplified Chinese) and "de-DE" (German, formal). (since Music v3.2.0)
   [#194](https://github.com/nc-music/music/pull/194) @ashanzzz
 - Playlist tab in the details pane of the Files app not working on NC 35.0.1 and later

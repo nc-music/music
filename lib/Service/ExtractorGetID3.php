@@ -113,11 +113,17 @@ class ExtractorGetID3 {
 			// GetID3 organizes the id3v2 tags involved_people_list and musician_credits_list into associative arrays but we morph these to
 			// slightly different structures. Natively, these tags are stored in the ID3v2.x spec as null-delimited strings in the form of
 			// [role1, name1, role2, name2, ...] but this is completely hidden by GetID3 since https://github.com/JamesHeinrich/getID3/pull/510.
-			if (isset($metadata['comments']['involved_people_list'])) {
-				$metadata['comments']['involved_people_list'] = self::parseId3ContributorList($metadata['comments']['involved_people_list'], 'contributor');
-			}
-			if (isset($metadata['comments']['musician_credits_list'])) {
-				$metadata['comments']['musician_credits_list'] = self::parseId3ContributorList($metadata['comments']['musician_credits_list'], 'performer');
+			// However, if the ID3v2.4 frame TIPL or TMCL is found within an ID3v2.3 tag (as written e.g. by MusicBrainz Picard), GetID3 parses
+			// it like a plain text frame, and the result is a flat list of strings [role1, name1, role2, name2, ...]. In that case, use the list
+			// from the 'tags' container, because the copy in 'comments' has the repeated role names removed and can't be split back to pairs.
+			foreach (['involved_people_list' => 'contributor', 'musician_credits_list' => 'performer'] as $key => $defaultRole) {
+				if (isset($metadata['comments'][$key])) {
+					$contributors = $metadata['comments'][$key];
+					if (\is_string(\reset($contributors)) && isset($metadata['tags']['id3v2'][$key])) {
+						$contributors = $metadata['tags']['id3v2'][$key];
+					}
+					$metadata['comments'][$key] = self::parseId3ContributorList($contributors, $defaultRole);
+				}
 			}
 
 			// GetID3 doesn't split up null-delimited strings inside ID3v2.4 TXXX frames to multiple values while it apparently does it on
@@ -203,15 +209,24 @@ class ExtractorGetID3 {
 	}
 
 	/**
-	 * @param array<array{position: string, person: string}> $contributors E.g. [['position' => 'role1', 'person' => 'name1a'], ['position' => 'role1', 'person' => 'name1b'], ['position' => 'role2', 'person' => 'name2'], ...]
+	 * @param array<array{position: string, person: string}|string> $contributors E.g. [['position' => 'role1', 'person' => 'name1a'], ['position' => 'role1', 'person' => 'name1b'], ['position' => 'role2', 'person' => 'name2'], ...]
+	 *                    or, when GetID3 has parsed the frame as plain text, the flat list ['role1', 'name1a', 'role1', 'name1b', 'role2', 'name2', ...]
 	 * @return array<string, string[]> E.g. ['role1' => ['name1a', 'name1b'], 'role2' => ['name2']]
 	 */
 	private static function parseId3ContributorList(array $contributors, string $defaultRole) : array {
 		$result = [];
+		$pendingRole = null; // used only with the flat list format
 		foreach ($contributors as $contributor) {
-			$role = $contributor['position'] ?: $defaultRole;
-			$name = $contributor['person'] ?: '';
-			$result[$role][] = $name;
+			if (\is_array($contributor)) {
+				$role = $contributor['position'] ?: $defaultRole;
+				$name = $contributor['person'] ?: '';
+				$result[$role][] = $name;
+			} elseif ($pendingRole === null) {
+				$pendingRole = (string)$contributor;
+			} else {
+				$result[$pendingRole ?: $defaultRole][] = (string)$contributor;
+				$pendingRole = null;
+			}
 		}
 		return $result;
 	}
