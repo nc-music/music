@@ -209,9 +209,11 @@ class ExtractorGetID3 {
 	private static function parseId3ContributorList(array $contributors, string $defaultRole) : array {
 		$result = [];
 		foreach ($contributors as $contributor) {
-			$role = $contributor['position'] ?: $defaultRole;
-			$name = $contributor['person'] ?: '';
-			$result[$role][] = $name;
+			if (\is_array($contributor)) { // defensive coding for malformed arrays
+				$role = $contributor['position'] ?: $defaultRole;
+				$name = $contributor['person'] ?: '';
+				$result[$role][] = $name;
+			}
 		}
 		return $result;
 	}
