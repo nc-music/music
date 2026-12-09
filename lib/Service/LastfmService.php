@@ -184,6 +184,7 @@ class LastfmService {
 	 * @param int $maxCount Number of tracks to request from Last.fm. Note that the function may return much
 	 *                      less tracks if the top tracks from Last.fm are not present in the user's library.
 	 * @return Track[]
+	 * @throws BusinessLayerException if artist with the given ID or name is not found
 	 */
 	public function getTopTracks(int|string $artistIdOrName, string $userId, int $maxCount) : array {
 		$foundTracks = [];
@@ -191,7 +192,8 @@ class LastfmService {
 		if (\is_integer($artistIdOrName)) {
 			$artist = $this->artistBusinessLayer->find($artistIdOrName, $userId);
 		} else {
-			$artist = $this->artistBusinessLayer->findAllByName($artistIdOrName, $userId, MatchMode::Exact, /*$limit=*/1)[0] ?? null;
+			$artist = $this->artistBusinessLayer->findAllByName($artistIdOrName, $userId, MatchMode::Exact, /*$limit=*/1)[0]
+				?? throw new BusinessLayerException("Artist with name '$artistIdOrName' not found in the library");
 		}
 
 		if ($artist !== null) {
