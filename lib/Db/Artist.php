@@ -36,6 +36,8 @@ use OCP\IURLGenerator;
  * @method int getCompositionCount()
  */
 class Artist extends Entity {
+	public const PREFIX = 'ar';
+
 	public ?string $name = null;
 	public ?int $coverFileId = null;
 	public ?string $mbid = null;
@@ -108,6 +110,10 @@ class Artist extends Entity {
 
 	public function getNameString(IL10N $l10n) : string {
 		return $this->getName() ?: self::unknownNameString($l10n);
+	}
+
+	public function getPrefixedId() : string {
+		return self::PREFIX . '-' . $this->getId();
 	}
 
 	/**

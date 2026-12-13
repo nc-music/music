@@ -9,7 +9,7 @@
  * @author Morris Jobke <hey@morrisjobke.de>
  * @author Pauli Järvinen <pauli.jarvinen@gmail.com>
  * @copyright Morris Jobke 2014
- * @copyright Pauli Järvinen 2017 - 2025
+ * @copyright Pauli Järvinen 2017 - 2026
  */
 
 namespace OCA\Music\Db;
@@ -30,6 +30,8 @@ use OCP\IURLGenerator;
  * @method void setRating(int $rating)
  */
 class Playlist extends Entity {
+	public const PREFIX = 'pl';
+
 	public ?string $name = null;
 	public ?string $trackIds = null;
 	public ?string $comment = null;
@@ -86,6 +88,10 @@ class Playlist extends Entity {
 
 	public function getTrackIdsHash() : ?string {
 		return $this->isEmpty() ? null : \md5((string)$this->getTrackIds());
+	}
+
+	public function getPrefixedId() : string {
+		return self::PREFIX . '-' . $this->getId();
 	}
 
 	public function toApi(IURLGenerator $urlGenerator) : array {
@@ -149,18 +155,20 @@ class Playlist extends Entity {
 	}
 
 	public function toSubsonicApi() : array {
+		// The original Subsonic server uses plain numbers as playlist IDs and prefixed IDs for the coverArt. We follow the same
+		// approach as DSub and Audinaut, at least, assume they can create the coverArt ID by prefixing the playlist ID with "pl-".
 		return [
 			'id'        => (string)$this->getId(),
 			'name'      => $this->getName(),
-			'owner'     => $this->userId,
+			'owner'     => $this->getUserId(),
 			'public'    => false,
 			'songCount' => $this->getTrackCount(),
 			'duration'  => $this->getDuration(),
 			'comment'   => $this->getComment() ?: '',
 			'created'   => Util::formatZuluDateTime($this->getCreated()),
 			'changed'   => Util::formatZuluDateTime($this->getUpdated()),
-			'coverArt'  => 'pl-' . $this->getId() // work around: DSub always fetches the art using ID like "pl-NNN" even if we would use some other format here
-		];
+			'coverArt'  => $this->getPrefixedId(),
+		 ];
 	}
 
 	private function isEmpty() : bool {

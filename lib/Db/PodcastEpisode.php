@@ -7,7 +7,7 @@
  * later. See the COPYING file.
  *
  * @author Pauli Järvinen <pauli.jarvinen@gmail.com>
- * @copyright Pauli Järvinen 2021 - 2025
+ * @copyright Pauli Järvinen 2021 - 2026
  */
 
 namespace OCA\Music\Db;
@@ -54,6 +54,8 @@ use OCP\IURLGenerator;
  * @method void setRating(int $rating)
  */
 class PodcastEpisode extends Entity {
+	public const PREFIX = 'pe';
+
 	public int $channelId = 0;
 	public ?string $streamUrl = null;
 	public ?string $mimetype = null;
@@ -80,6 +82,10 @@ class PodcastEpisode extends Entity {
 		$this->addType('episode', 'int');
 		$this->addType('season', 'int');
 		$this->addType('rating', 'int');
+	}
+
+	public function getPrefixedId() : string {
+		return self::PREFIX . '-' . $this->getId();
 	}
 
 	public function toApi(IURLGenerator $urlGenerator) : array {
@@ -150,21 +156,23 @@ class PodcastEpisode extends Entity {
 	}
 
 	public function toSubsonicApi() : array {
+		$ssChannelId = PodcastChannel::PREFIX . '-' . $this->getChannelId();
+
 		return [
-			'id'            => 'podcast_episode-' . $this->getId(),
-			'streamId'      => 'podcast_episode-' . $this->getId(),
-			'channelId'     => 'podcast_channel-' . $this->getChannelId(),
+			'id'            => $this->getPrefixedId(),
+			'streamId'      => $this->getPrefixedId(),
+			'channelId'     => $ssChannelId,
 			'title'         => $this->getTitle(),
 			'artist'        => $this->getAuthor(),
 			'track'         => $this->getEpisode(),
 			'description'   => $this->getDescription(),
 			'publishDate'   => Util::formatZuluDateTime($this->getPublished()),
 			'status'        => 'completed',
-			'parent'        => 'podcast_channel-' . $this->getChannelId(),
+			'parent'        => $ssChannelId,
 			'isDir'         => false,
 			'year'          => $this->getYear(),
 			'genre'         => 'Podcast',
-			'coverArt'      => 'podcast_channel-' . $this->getChannelId(),
+			'coverArt'      => $ssChannelId,
 			'size'          => $this->getSize(),
 			'contentType'   => $this->getMimetype(),
 			'suffix'        => $this->getSuffix(),

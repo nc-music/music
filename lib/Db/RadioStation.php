@@ -7,7 +7,7 @@
  * later. See the COPYING file.
  *
  * @author Pauli Järvinen <pauli.jarvinen@gmail.com>
- * @copyright Pauli Järvinen 2020 - 2025
+ * @copyright Pauli Järvinen 2020 - 2026
  */
 
 namespace OCA\Music\Db;
@@ -21,9 +21,15 @@ namespace OCA\Music\Db;
  * @method void setHomeUrl(?string $url)
  */
 class RadioStation extends Entity {
+	public const PREFIX = 'rs';
+
 	public ?string $name = null;
 	public string $streamUrl = '';
 	public ?string $homeUrl = null;
+
+	public function getPrefixedId() : string {
+		return self::PREFIX . '-' . $this->getId();
+	}
 
 	public function toApi() : array {
 		return [

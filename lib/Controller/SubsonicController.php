@@ -30,7 +30,10 @@ use OCA\Music\Db\Artist;
 use OCA\Music\Db\Bookmark;
 use OCA\Music\Db\Genre;
 use OCA\Music\Db\MatchMode;
+use OCA\Music\Db\Playlist;
+use OCA\Music\Db\PodcastChannel;
 use OCA\Music\Db\PodcastEpisode;
+use OCA\Music\Db\RadioStation;
 use OCA\Music\Db\SortBy;
 use OCA\Music\Db\Track;
 use OCA\Music\Http\Attribute\SubsonicAPI;
@@ -76,6 +79,7 @@ class SubsonicController extends ApiController {
 	private const API_VERSION = '1.16.1';
 	private const FOLDER_ID_ARTISTS = -1;
 	private const FOLDER_ID_FOLDERS = -2;
+	private const FOLDER_PREFIX = 'dir';
 
 	private ?string $client;
 	private ?string $userId;
@@ -230,16 +234,19 @@ class SubsonicController extends ApiController {
 
 	#[SubsonicAPI]
 	protected function getMusicDirectory(string $id) : array {
-		if (StringUtil::startsWith($id, 'folder-')) {
-			return $this->getMusicDirectoryForFolder($id);
-		} elseif (StringUtil::startsWith($id, 'artist-')) {
-			return $this->getMusicDirectoryForArtist($id);
-		} elseif (StringUtil::startsWith($id, 'album-')) {
-			return $this->getMusicDirectoryForAlbum($id);
-		} elseif (StringUtil::startsWith($id, 'podcast_channel-')) {
-			return $this->getMusicDirectoryForPodcastChannel($id);
-		} else {
-			throw new SubsonicException("Unsupported id format $id");
+		[$type, $entityId] = self::parseEntityId($id);
+
+		switch ($type) {
+			case self::FOLDER_PREFIX:
+				return $this->getMusicDirectoryForFolder($entityId);
+			case Artist::PREFIX:
+				return $this->getMusicDirectoryForArtist($entityId);
+			case Album::PREFIX:
+				return $this->getMusicDirectoryForAlbum($entityId);
+			case PodcastChannel::PREFIX:
+				return $this->getMusicDirectoryForPodcastChannel($entityId);
+			default:
+				throw new SubsonicException("Unsupported id format $id");
 		}
 	}
 
@@ -378,13 +385,13 @@ class SubsonicController extends ApiController {
 		[$type, $entityId] = self::parseEntityId($id);
 		$userId = $this->user();
 
-		if ($type == 'album') {
+		if ($type == Album::PREFIX) {
 			$entity = $this->albumBusinessLayer->find($entityId, $userId);
-		} elseif ($type == 'artist') {
+		} elseif ($type == Artist::PREFIX) {
 			$entity = $this->artistBusinessLayer->find($entityId, $userId);
-		} elseif ($type == 'podcast_channel') {
+		} elseif ($type == PodcastChannel::PREFIX) {
 			$entity = $this->podcastService->getChannel($entityId, $userId, /*$includeEpisodes=*/ false);
-		} elseif ($type == 'pl') {
+		} elseif ($type == Playlist::PREFIX) {
 			$entity = $this->playlistBusinessLayer->find($entityId, $userId);
 		}
 
@@ -609,7 +616,7 @@ class SubsonicController extends ApiController {
 
 		return ['internetRadioStations' => [
 			'internetRadioStation' => \array_map(fn ($station) => [
-				'id'          => $station->getId(),
+				'id'          => $station->getPrefixedId(),
 				'name'        => $station->getName() ?: $station->getStreamUrl(),
 				'streamUrl'   => $station->getStreamUrl(),
 				'homePageUrl' => $station->getHomeUrl()
@@ -624,14 +631,22 @@ class SubsonicController extends ApiController {
 	}
 
 	#[SubsonicAPI]
-	protected function updateInternetRadioStation(int $id, string $streamUrl, string $name, ?string $homepageUrl) : array {
-		$this->radioStationBusinessLayer->updateStation($id, $this->user(), $name, $streamUrl, $homepageUrl);
+	protected function updateInternetRadioStation(string $id, string $streamUrl, string $name, ?string $homepageUrl) : array {
+		[$type, $entityId] = self::parseEntityId($id);
+		if ($type !== RadioStation::PREFIX) {
+			throw new SubsonicException("Invalid radio station ID $id", 0);
+		}
+		$this->radioStationBusinessLayer->updateStation($entityId, $this->user(), $name, $streamUrl, $homepageUrl);
 		return [];
 	}
 
 	#[SubsonicAPI]
-	protected function deleteInternetRadioStation(int $id) : array {
-		$this->radioStationBusinessLayer->delete($id, $this->user());
+	protected function deleteInternetRadioStation(string $id) : array {
+		[$type, $entityId] = self::parseEntityId($id);
+		if ($type !== RadioStation::PREFIX) {
+			throw new SubsonicException("Invalid radio station ID $id", 0);
+		}
+		$this->radioStationBusinessLayer->delete($entityId, $this->user());
 		return [];
 	}
 
@@ -706,7 +721,7 @@ class SubsonicController extends ApiController {
 
 		// Silently omit IDs other than track IDs (likely podcast episode IDs), as we don't support recording anything else as played
 		$parsedIds = \array_map(fn ($aId) => self::parseEntityId($aId), $id);
-		$filteredIds = \array_filter($parsedIds, fn ($parsedId) => $parsedId[0] === 'track');
+		$filteredIds = \array_filter($parsedIds, fn ($parsedId) => $parsedId[0] === Track::PREFIX);
 
 		// Get only the numeric part of the track IDs, as that's what the business layer expects. Keep the original keys from the $id array to
 		// allow matching them with the corresponding timestamps in the $time array.
@@ -800,19 +815,19 @@ class SubsonicController extends ApiController {
 		[$type, $entityId] = self::parseEntityId($id);
 
 		switch ($type) {
-			case 'track':
+			case Track::PREFIX:
 				$bLayer = $this->trackBusinessLayer;
 				break;
-			case 'album':
+			case Album::PREFIX:
 				$bLayer = $this->albumBusinessLayer;
 				break;
-			case 'artist':
+			case Artist::PREFIX:
 				$bLayer = $this->artistBusinessLayer;
 				break;
-			case 'podcast_episode':
+			case PodcastEpisode::PREFIX:
 				$bLayer = $this->podcastEpisodeBusinessLayer;
 				break;
-			case 'folder':
+			case self::FOLDER_PREFIX:
 				throw new SubsonicException('Rating folders is not supported', 0);
 			default:
 				throw new SubsonicException("Unexpected ID format: $id", 0);
@@ -1146,7 +1161,7 @@ class SubsonicController extends ApiController {
 			);
 		}
 		[$type, $entityId] = self::parseEntityId($id);
-		if ($type === 'track') {
+		if ($type === Track::PREFIX) {
 			$track = $this->trackBusinessLayer->find($entityId, $this->user());
 			$file = $this->getFilesystemNode($track->getFileId());
 
@@ -1155,7 +1170,7 @@ class SubsonicController extends ApiController {
 			} else {
 				return $this->subsonicErrorResponse(70, 'file not found');
 			}
-		} elseif ($type === 'podcast_episode') {
+		} elseif ($type === PodcastEpisode::PREFIX) {
 			$episode = $this->podcastService->getEpisode(
 				$entityId,
 				$this->user(),
@@ -1182,9 +1197,9 @@ class SubsonicController extends ApiController {
 	private static function parseBookmarkIdParam(string $id) : array {
 		[$typeName, $entityId] = self::parseEntityId($id);
 
-		if ($typeName === 'track') {
+		if ($typeName === Track::PREFIX) {
 			$type = Bookmark::TYPE_TRACK;
-		} elseif ($typeName === 'podcast_episode') {
+		} elseif ($typeName === PodcastEpisode::PREFIX) {
 			$type = Bookmark::TYPE_PODCAST_EPISODE;
 		} else {
 			throw new SubsonicException("Unsupported ID format $id", 0);
@@ -1195,6 +1210,7 @@ class SubsonicController extends ApiController {
 
 	/**
 	 * Parse parameters used in the `star` and `unstar` API methods
+	 * @return array{tracks: int[], albums: int[], artists: int[], podcast_channels: int[], podcast_episodes: int[]}
 	 */
 	private static function parseStarringParameters(array $ids, array $albumIds, array $artistIds) : array {
 		// album IDs from newer clients
@@ -1213,17 +1229,17 @@ class SubsonicController extends ApiController {
 		foreach ($ids as $prefixedId) {
 			[$type, $id] = self::parseEntityId($prefixedId);
 
-			if ($type == 'track') {
+			if ($type == Track::PREFIX) {
 				$trackIds[] = $id;
-			} elseif ($type == 'album') {
+			} elseif ($type == Album::PREFIX) {
 				$albumIds[] = $id;
-			} elseif ($type == 'artist') {
+			} elseif ($type == Artist::PREFIX) {
 				$artistIds[] = $id;
-			} elseif ($type == 'podcast_channel') {
+			} elseif ($type == PodcastChannel::PREFIX) {
 				$channelIds[] = $id;
-			} elseif ($type == 'podcast_episode') {
+			} elseif ($type == PodcastEpisode::PREFIX) {
 				$episodeIds[] = $id;
-			} elseif ($type == 'folder') {
+			} elseif ($type == self::FOLDER_PREFIX) {
 				throw new SubsonicException('Starring folders is not supported', 0);
 			} else {
 				throw new SubsonicException("Unexpected ID format: $prefixedId", 0);
@@ -1299,7 +1315,7 @@ class SubsonicController extends ApiController {
 				'sortName' => $sortName,
 				'artist'   => [
 					'name' => $folder->getName(),
-					'id'   => 'folder-' . $folder->getId()
+					'id'   => self::FOLDER_PREFIX . '-' . $folder->getId()
 				]
 			];
 		}
@@ -1318,9 +1334,8 @@ class SubsonicController extends ApiController {
 		]];
 	}
 
-	private function getMusicDirectoryForFolder(string $id) : array {
-		$folderId = self::ripIdPrefix($id); // get rid of 'folder-' prefix
-		$folder = $this->getFilesystemNode($folderId);
+	private function getMusicDirectoryForFolder(int $id) : array {
+		$folder = $this->getFilesystemNode($id);
 
 		if (!($folder instanceof Folder)) {
 			throw new SubsonicException("$id is not a valid folder", 70);
@@ -1335,7 +1350,7 @@ class SubsonicController extends ApiController {
 
 		$content = [
 			'directory' => [
-				'id'    => $id,
+				'id'    => self::FOLDER_PREFIX . '-' . $folder->getId(),
 				'name'  => $folder->getName(),
 				'child' => $children
 			]
@@ -1345,7 +1360,7 @@ class SubsonicController extends ApiController {
 		$rootFolderId = $this->librarySettings->getFolder($this->user())->getId();
 		$parentFolderId = $folder->getParent()->getId();
 		if ($rootFolderId != $parentFolderId) {
-			$content['directory']['parent'] = 'folder-' . $parentFolderId;
+			$content['directory']['parent'] = self::FOLDER_PREFIX . '-' . $parentFolderId;
 		}
 
 		return $content;
@@ -1377,49 +1392,44 @@ class SubsonicController extends ApiController {
 		]];
 	}
 
-	private function getMusicDirectoryForArtist(string $id) : array {
-		$artistId = self::ripIdPrefix($id); // get rid of 'artist-' prefix
-
-		$artist = $this->artistBusinessLayer->find($artistId, $this->user());
-		$albums = $this->albumBusinessLayer->findAllByArtist($artistId, $this->user());
+	private function getMusicDirectoryForArtist(int $id) : array {
+		$artist = $this->artistBusinessLayer->find($id, $this->user());
+		$albums = $this->albumBusinessLayer->findAllByArtist($id, $this->user());
 
 		return [
 			'directory' => [
-				'id'    => $id,
+				'id'    => $artist->getPrefixedId(),
 				'name'  => $artist->getNameString($this->l10n),
 				'child' => \array_map([$this, 'albumToOldApi'], $albums)
 			]
 		];
 	}
 
-	private function getMusicDirectoryForAlbum(string $id) : array {
-		$albumId = self::ripIdPrefix($id); // get rid of 'album-' prefix
-
-		$album = $this->albumBusinessLayer->find($albumId, $this->user());
+	private function getMusicDirectoryForAlbum(int $id) : array {
+		$album = $this->albumBusinessLayer->find($id, $this->user());
 		$albumName = $album->getNameString($this->l10n);
-		$tracks = $this->trackBusinessLayer->findAllByAlbum($albumId, $this->user());
+		$tracks = $this->trackBusinessLayer->findAllByAlbum($id, $this->user());
 
 		return [
 			'directory' => [
-				'id'     => $id,
-				'parent' => 'artist-' . $album->getAlbumArtistId(),
+				'id'     => $album->getPrefixedId(),
+				'parent' => $album->getPrefixedAlbumArtistId(),
 				'name'   => $albumName,
 				'child'  => $this->tracksToApi($tracks)
 			]
 		];
 	}
 
-	private function getMusicDirectoryForPodcastChannel(string $id) : array {
-		$channelId = self::ripIdPrefix($id); // get rid of 'podcast_channel-' prefix
-		$channel = $this->podcastService->getChannel($channelId, $this->user(), /*$includeEpisodes=*/ true);
+	private function getMusicDirectoryForPodcastChannel(int $id) : array {
+		$channel = $this->podcastService->getChannel($id, $this->user(), /*$includeEpisodes=*/ true);
 
 		if ($channel === null) {
-			throw new SubsonicException("Podcast channel $channelId not found", 0);
+			throw new SubsonicException("Podcast channel $id not found", 0);
 		}
 
 		return [
 			'directory' => [
-				'id'    => $id,
+				'id'    => $channel->getPrefixedId(),
 				'name'  => $channel->getTitle(),
 				'child' => \array_map(fn ($e) => $e->toSubsonicApi(), $channel->getEpisodes() ?? [])
 			]
@@ -1428,7 +1438,7 @@ class SubsonicController extends ApiController {
 
 	private function folderToApi(Folder $folder) : array {
 		return [
-			'id'    => 'folder-' . $folder->getId(),
+			'id'    => self::FOLDER_PREFIX . '-' . $folder->getId(),
 			'title' => $folder->getName(),
 			'isDir' => true
 		];
@@ -1439,7 +1449,7 @@ class SubsonicController extends ApiController {
 
 		$result = [
 			'name'          => $artist->getNameString($this->l10n),
-			'id'            => $id ? ('artist-' . $id) : '-1', // getArtistInfo may show artists without ID
+			'id'            => $id ? $artist->getPrefixedId() : '-1', // getArtistInfo may show artists without ID
 			'albumCount'    => $id ? $this->albumBusinessLayer->countByArtist($id) : 0,
 			'starred'       => Util::formatZuluDateTime($artist->getStarred()),
 			'userRating'    => $artist->getRating() ?: null,
@@ -1464,7 +1474,7 @@ class SubsonicController extends ApiController {
 	private function albumToOldApi(Album $album) : array {
 		$result = $this->albumCommonApiFields($album);
 
-		$result['parent'] = 'artist-' . $album->getAlbumArtistId();
+		$result['parent'] = $album->getPrefixedAlbumArtistId();
 		$result['title'] = $album->getNameString($this->l10n);
 		$result['isDir'] = true;
 		$result['mediaType'] = 'album'; // OpenSubsonic
@@ -1478,7 +1488,7 @@ class SubsonicController extends ApiController {
 	private function albumToNewApi(Album $album) : array {
 		$result = $this->albumCommonApiFields($album);
 
-		$result['artistId'] = 'artist-' . $album->getAlbumArtistId();
+		$result['artistId'] = $album->getPrefixedAlbumArtistId();
 		$result['name'] = $album->getNameString($this->l10n);
 		$result['songCount'] = $this->trackBusinessLayer->countByAlbum($album->getId());
 		$result['duration'] = $this->trackBusinessLayer->totalDurationOfAlbum($album->getId());
@@ -1495,10 +1505,10 @@ class SubsonicController extends ApiController {
 		);
 
 		return [
-			'id'            => 'album-' . $album->getId(),
+			'id'            => $album->getPrefixedId(),
 			'artist'        => $album->getAlbumArtistNameString($this->l10n),
 			'created'       => Util::formatZuluDateTime($album->getCreated()),
-			'coverArt'      => empty($album->getCoverFileId()) ? null : 'album-' . $album->getId(),
+			'coverArt'      => empty($album->getCoverFileId()) ? null : $album->getPrefixedId(),
 			'starred'       => Util::formatZuluDateTime($album->getStarred()),
 			'userRating'    => $album->getRating() ?: null,
 			'averageRating' => $album->getRating() ?: null,
@@ -1542,18 +1552,18 @@ class SubsonicController extends ApiController {
 
 		$typeHandlers = [
 			[
-				'track',
+				Track::PREFIX,
 				[$this->trackBusinessLayer, 'findById'],
 				[$this, 'tracksToApi']
 			],
 			[
-				'podcast_episode',
+				PodcastEpisode::PREFIX,
 				[$this->podcastEpisodeBusinessLayer, 'findById'],
 				[$this, 'podcastEpisodesToApi']
 			]
 		];
 
-		/** @var array{'track': Track[], 'podcast_episode': PodcastEpisode[]} $apiEntriesLut */
+		/** @var array{'tr': Track[], 'pe': PodcastEpisode[]} $apiEntriesLut */
 		$apiEntriesLut = \array_merge([], ...\array_map(
 			function ($handlers) use ($parsedEntries) {
 				[$type, $lookupFn, $toApiFn] = $handlers;
@@ -1621,22 +1631,21 @@ class SubsonicController extends ApiController {
 	}
 
 	/**
-	 * Given any entity ID like 'track-123' or 'album-2' or 'artist-3' or 'folder-4', return the matching
-	 * numeric artist identifier if possible (may be e.g. performer of the track or album, or an artist
-	 * with a name matching the folder name)
+	 * Given any entity ID like 'tr-123' or 'al-2' or 'ar-3' or 'dir-4', return the matching numeric artist identifier
+	 * if possible (may be e.g. performer of the track or album, or an artist with a name matching the folder name)
 	 */
 	private function getArtistIdFromEntityId(string $entityId) : ?int {
 		[$type, $id] = self::parseEntityId($entityId);
 		$userId = $this->user();
 
 		switch ($type) {
-			case 'artist':
+			case Artist::PREFIX:
 				return $id;
-			case 'album':
+			case Album::PREFIX:
 				return $this->albumBusinessLayer->find($id, $userId)->getAlbumArtistId();
-			case 'track':
+			case Track::PREFIX:
 				return $this->trackBusinessLayer->find($id, $userId)->getArtistId();
-			case 'folder':
+			case self::FOLDER_PREFIX:
 				$folder = $this->librarySettings->getFolder($userId)->getById($id)[0] ?? null;
 				if ($folder !== null) {
 					$artist = $this->artistBusinessLayer->findAllByName($folder->getName(), $userId)[0] ?? null;
@@ -1691,20 +1700,19 @@ class SubsonicController extends ApiController {
 	}
 
 	/**
-	 * Given any entity ID like 'track-123' or 'album-2' or 'folder-4', return the matching numeric
-	 * album identifier if possible (may be e.g. host album of the track or album with a name
-	 * matching the folder name)
+	 * Given any entity ID like 'tr-123' or 'al-2' or 'dir-4', return the matching numeric album identifier if possible
+	 * (may be e.g. host album of the track or album with a name matching the folder name)
 	 */
 	private function getAlbumIdFromEntityId(string $entityId) : ?int {
 		[$type, $id] = self::parseEntityId($entityId);
 		$userId = $this->user();
 
 		switch ($type) {
-			case 'album':
+			case Album::PREFIX:
 				return $id;
-			case 'track':
+			case Track::PREFIX:
 				return $this->trackBusinessLayer->find($id, $userId)->getAlbumId();
-			case 'folder':
+			case self::FOLDER_PREFIX:
 				$folder = $this->librarySettings->getFolder($userId)->getById($id)[0] ?? null;
 				if ($folder !== null) {
 					$album = $this->albumBusinessLayer->findAllByName($folder->getName(), $userId)[0] ?? null;
@@ -1754,16 +1762,9 @@ class SubsonicController extends ApiController {
 	 */
 	private function doGetSimilarSongs(string $rootName, string $id, int $count) : array {
 		$userId = $this->user();
+		$artistId = $this->getArtistIdFromEntityId($id);
 
-		if (StringUtil::startsWith($id, 'artist')) {
-			$artistId = self::ripIdPrefix($id);
-		} elseif (StringUtil::startsWith($id, 'album')) {
-			$albumId = self::ripIdPrefix($id);
-			$artistId = $this->albumBusinessLayer->find($albumId, $userId)->getAlbumArtistId();
-		} elseif (StringUtil::startsWith($id, 'track')) {
-			$trackId = self::ripIdPrefix($id);
-			$artistId = $this->trackBusinessLayer->find($trackId, $userId)->getArtistId();
-		} else {
+		if ($artistId === null) {
 			throw new SubsonicException("Id $id has a type not supported on getSimilarSongs", 0);
 		}
 

@@ -50,6 +50,8 @@ use OCP\IURLGenerator;
  * @method void setRating(int $rating)
  */
 class PodcastChannel extends Entity {
+	public const PREFIX = 'pc';
+
 	public string $rssUrl = '';
 	public string $rssHash = '';
 	public string $contentHash = '';
@@ -87,6 +89,10 @@ class PodcastChannel extends Entity {
 	 */
 	public function setEpisodes(array $episodes) : void {
 		$this->episodes = $episodes;
+	}
+
+	public function getPrefixedId() : string {
+		return self::PREFIX . '-' . $this->getId();
 	}
 
 	public function toApi(IURLGenerator $urlGenerator) : array {
@@ -152,11 +158,11 @@ class PodcastChannel extends Entity {
 
 	public function toSubsonicApi() : array {
 		$result = [
-			'id'               => 'podcast_channel-' . $this->getId(),
+			'id'               => $this->getPrefixedId(),
 			'url'              => $this->getRssUrl(),
 			'title'            => $this->getTitle(),
 			'description'      => $this->getDescription(),
-			'coverArt'         => 'podcast_channel-' . $this->getId(),
+			'coverArt'         => $this->getPrefixedId(),
 			'originalImageUrl' => $this->getImageUrl(),
 			'status'           => 'completed',
 			'starred'          => Util::formatZuluDateTime($this->getStarred())

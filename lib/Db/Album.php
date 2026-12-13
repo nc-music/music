@@ -42,6 +42,8 @@ use OCP\IURLGenerator;
  * @method ?string getAlbumArtistName()
  */
 class Album extends Entity {
+	public const PREFIX = 'al';
+
 	public ?string $name = null;
 	public ?string $mbid = null;
 	public ?string $mbidGroup = null;
@@ -201,6 +203,14 @@ class Album extends Entity {
 	 */
 	public function getAlbumArtistNameString(IL10N $l10n) : string {
 		return $this->getAlbumArtistName() ?: Artist::unknownNameString($l10n);
+	}
+
+	public function getPrefixedId() : string {
+		return self::PREFIX . '-' . $this->getId();
+	}
+
+	public function getPrefixedAlbumArtistId() : string {
+		return Artist::PREFIX . '-' . $this->getAlbumArtistId();
 	}
 
 	/**

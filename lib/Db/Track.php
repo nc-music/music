@@ -93,6 +93,8 @@ use OCP\IURLGenerator;
  * @method int getFolderId()
  */
 class Track extends Entity {
+	public const PREFIX = 'tr';
+
 	public string $title = '';
 	public ?int $number = null;
 	public ?int $disk = null;
@@ -244,6 +246,14 @@ class Track extends Entity {
 
 	public function getGenreNameString(IL10N $l10n) : string {
 		return $this->getGenreName() ?: Genre::unknownNameString($l10n);
+	}
+
+	public function getPrefixedId() : string {
+		return self::PREFIX . '-' . $this->getId();
+	}
+
+	public function getPrefixedArtistId() : string {
+		return Artist::PREFIX . '-' . $this->getArtistId();
 	}
 
 	public function toCollection() : array {
@@ -431,13 +441,12 @@ class Track extends Entity {
 	 *                                      DSub would parse the response incorrectly if it had nested `artist` element(s)
 	 */
 	public function toSubsonicApi(IL10N $l10n, array $ignoredArticles, bool $legacyCompatibilityMode) : array {
-		$albumId = $this->getAlbumId();
-		$album = $this->getAlbum();
-		$hasCoverArt = ($album !== null && !empty($album->getCoverFileId()));
+		$album = $this->getAlbum() ?? new Album();
+		$hasCoverArt = !empty($album->getCoverFileId());
 
 		$result = [
-			'id'              => 'track-' . $this->getId(),
-			'parent'          => 'album-' . $albumId,
+			'id'              => $this->getPrefixedId(),
+			'parent'          => $album->getPrefixedId(),
 			'discNumber'      => $this->getDisk(),
 			'title'           => $this->getTitle(),
 			'artist'          => $this->getArtistNameString($l10n),
@@ -452,8 +461,8 @@ class Track extends Entity {
 			'samplingRate'    => $this->getSampleRate(), // OpenSubsonic
 			'path'            => $this->getPath(),
 			'isVideo'         => false,
-			'albumId'         => 'album-' . $albumId,
-			'artistId'        => 'artist-' . $this->getArtistId(),
+			'albumId'         => $album->getPrefixedId(),
+			'artistId'        => $this->getPrefixedArtistId(),
 			'type'            => 'music',
 			'mediaType'       => 'song', // OpenSubsonic
 			'created'         => Util::formatZuluDateTime($this->getCreated()),
@@ -466,7 +475,7 @@ class Track extends Entity {
 			'comment'         => $this->getComment() ?: null, // OpenSubsonic
 			'contributors'    => $legacyCompatibilityMode ? null : $this->buildContributors(), // OpenSubsonic
 			'displayComposer' => $this->getComposerName() ?: null, // OpenSubsonic
-			'coverArt'        => !$hasCoverArt ? null : 'album-' . $albumId,
+			'coverArt'        => !$hasCoverArt ? null : $album->getPrefixedId(),
 			'playCount'       => $this->getPlayCount(),
 			'played'          => Util::formatZuluDateTime($this->getLastPlayed()) ?? '', // OpenSubsonic
 			'sortName'        => StringUtil::splitPrefixAndBasename($this->getTitle(), $ignoredArticles)['basename'], // OpenSubsonic
