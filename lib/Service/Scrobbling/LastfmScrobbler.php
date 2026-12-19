@@ -188,8 +188,8 @@ class LastfmScrobbler extends ExternalScrobbler {
 		\curl_setopt($ch, \CURLOPT_POST, true);
 		\curl_setopt($ch, \CURLOPT_RETURNTRANSFER, true);
 		\curl_setopt($ch, \CURLOPT_POSTFIELDS, \http_build_query($params));
-		/** @var string $xmlString */
 		$xmlString = \curl_exec($ch) ?: '';
+		\assert(\is_string($xmlString), 'CURLOPT_RETURNTRANSFER and ?: operator should ensure $xmlString is a string');
 		/** @var \SimpleXMLElement|false $xml */
 		$xml = \simplexml_load_string($xmlString);
 		return $xml ?: null;
