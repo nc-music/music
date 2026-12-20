@@ -132,7 +132,8 @@ class LibrarySettings {
 	}
 
 	private function getAbsoluteLibPath(string $userId) : string {
-		return $this->cachedGet($userId, 'music_folder_abs_path', fn () => self::normalizePath($this->getFolder($userId)->getPath()));
+		return $this->cachedGet($userId, 'music_folder_abs_path',
+			fn () => \rtrim(self::normalizePath($this->getHomePath($userId) . $this->getPath($userId)), '/'));
 	}
 
 	private function getHomePath(string $userId) : string {
