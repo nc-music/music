@@ -387,6 +387,8 @@ class SubsonicController extends ApiController {
 
 		if ($type == Album::PREFIX) {
 			$entity = $this->albumBusinessLayer->find($entityId, $userId);
+		} elseif ($type == Track::PREFIX) {
+			$entity = $this->trackBusinessLayer->find($entityId, $userId);
 		} elseif ($type == Artist::PREFIX) {
 			$entity = $this->artistBusinessLayer->find($entityId, $userId);
 		} elseif ($type == PodcastChannel::PREFIX) {
