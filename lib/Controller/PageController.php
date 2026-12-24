@@ -14,17 +14,24 @@
 
 namespace OCA\Music\Controller;
 
+use OCA\Music\Service\CoverService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\TemplateResponse;
+use OCP\AppFramework\Services\IInitialState;
 use OCP\IRequest;
+use OCP\ISession;
 
 class PageController extends Controller {
 
 	public function __construct(
 		string $appName,
 		IRequest $request,
+		private CoverService $coverService,
+		private IInitialState $initialState,
+		private ISession $session,
+		private ?string $userId,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -32,6 +39,13 @@ class PageController extends Controller {
 	#[NoAdminRequired]
 	#[NoCSRFRequired]
 	public function index() : TemplateResponse {
+		// The user ID may be unavailable when the browser restores a previous session. The front-end then
+		// reloads the page because of the missing token, see playercontroller.js.
+		if ($this->userId !== null) {
+			$token = $this->coverService->getAccessToken($this->userId, $this->session);
+			$this->initialState->provideInitialState('cover_access_token', $token);
+		}
+
 		return new TemplateResponse($this->appName, 'main');
 	}
 }
