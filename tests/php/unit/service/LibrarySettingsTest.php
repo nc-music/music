@@ -73,6 +73,12 @@ class LibrarySettingsTest extends TestCase {
 		$this->assertFalse($this->librarySettings->pathBelongsToMusicLibrary('/ncuser/files/Shared/Other/b.mp3', $this->userId));
 	}
 
+	public function testFolderWithCommonPrefixDoesNotBelong() : void {
+		$this->userValues = ['path' => '/Shared/Music/'];
+
+		$this->assertFalse($this->librarySettings->pathBelongsToMusicLibrary('/ncuser/files/Shared/Musical/b.mp3', $this->userId));
+	}
+
 	public function testOtherUsersPathDoesNotBelong() : void {
 		$this->userValues = ['path' => '/Shared/Music/'];
 

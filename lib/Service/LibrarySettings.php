@@ -78,6 +78,9 @@ class LibrarySettings {
 		return $success;
 	}
 
+	/**
+	 * @return string Configured library path relative to user home. Contains a leading and trailing slash.
+	 */
 	public function getPath(string $userId) : string {
 		$path = $this->configManager->getUserValue($userId, $this->appName, 'path');
 		return $path ?: '/';
@@ -127,15 +130,21 @@ class LibrarySettings {
 		$filePath = self::normalizePath($filePath);
 		$musicPath = $this->getAbsoluteLibPath($userId);
 
-		return StringUtil::startsWith($filePath, $musicPath)
+		return ($filePath === $musicPath || StringUtil::startsWith($filePath, "$musicPath/"))
 			&& !$this->pathIsExcluded($filePath, $musicPath, $userId);
 	}
 
+	/**
+	 * @return string Absolute path to the configured music folder. Contains no trailing slash. Example: /john/files/Music
+	 */
 	private function getAbsoluteLibPath(string $userId) : string {
 		return $this->cachedGet($userId, 'music_folder_abs_path',
 			fn () => \rtrim(self::normalizePath($this->getHomePath($userId) . $this->getPath($userId)), '/'));
 	}
 
+	/**
+	 * @return string User's home path. Contains no trailing slash. Example: /john/files
+	 */
 	private function getHomePath(string $userId) : string {
 		return $this->cachedGet($userId, 'home_path', fn () => $this->rootFolder->getUserFolder($userId)->getPath());
 	}
@@ -148,7 +157,7 @@ class LibrarySettings {
 			if (StringUtil::startsWith($excludedPath, '/')) {
 				$excludedPath = $userRootPath . $excludedPath;
 			} else {
-				$excludedPath = $musicPath . '/' . $excludedPath;
+				$excludedPath = "$musicPath/$excludedPath";
 			}
 			if (self::pathMatchesPattern($filePath, $excludedPath)) {
 				return true;

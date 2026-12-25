@@ -24,6 +24,7 @@
   [#205](https://github.com/nc-music/music/issues/205)
 - Uploads to unrelated folders e.g. from Talk or the Android client causing an error when music path configured on a mounted external storage
   [#210](https://github.com/nc-music/music/pull/210) @blizzz
+- File hooks scanning audio files when the configured music library folder path is the prefix of the unrelated target folder (e.g. library path `Shared/Music` and file uploaded to `Shared/Music2`)
 - Ampache API: [#150](https://github.com/nc-music/music/pull/150) @lachlan-00
   * Property `art` is now always a valid URL like on the original Ampache server, and the clients should use the property `has_art` to tell whether it resolves to a real image
   * Art fetched with the action `get_art` was not cached by the clients, unlike the art fetched from `ampache/image.php`
