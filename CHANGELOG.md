@@ -12,6 +12,8 @@
 - An image file named after an artist no longer doubles as the cover of the album in the same folder, unless the folder has no other image. A rescan is needed for this to take effect on an existing library.
   [#102](https://github.com/nc-music/music/issues/102) @lachlan-00
 - Show the name of the account used with the scrobbling service in the Settings view (old Last.fm sessions have to be reconnected to show this)
+- Subsonic API: Allow each song on "Unknown Album" to have its own embedded cover art
+  [#211](https://github.com/nc-music/music/pull/211) @paroj
 
 ### Fixed
 - Translations not shown for languages having a two-part language code. The most notable examples were "zh-CN" (Simplified Chinese) and "de-DE" (German, formal). (since Music v3.2.0)
