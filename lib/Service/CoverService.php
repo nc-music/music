@@ -22,6 +22,7 @@ use OCA\Music\Db\Entity;
 use OCA\Music\Db\Playlist;
 use OCA\Music\Db\PodcastChannel;
 use OCA\Music\Db\RadioStation;
+use OCA\Music\Db\Track;
 use OCA\Music\Utility\HttpUtil;
 use OCA\Music\Utility\PlaceholderImage;
 use OCA\Music\Utility\Random;
@@ -55,7 +56,7 @@ class CoverService {
 	}
 
 	/**
-	 * Get cover image of an album, an artist, a podcast, or a playlist.
+	 * Get cover image of a track, album, artist, podcast, or playlist.
 	 * Returns a generated placeholder in case there's no art set.
 	 *
 	 * @param int|null $size Desired (max) image size, null to use the default.
@@ -70,13 +71,18 @@ class CoverService {
 			$result = $this->getCoverMosaic($albums, $userId, $rootFolder, $size);
 		} elseif ($entity instanceof RadioStation) {
 			$result = null; // only placeholders supported for radio
-		} elseif ($entity instanceof Album || $entity instanceof Artist || $entity instanceof PodcastChannel) {
+		} elseif ($entity instanceof Album || $entity instanceof Artist || $entity instanceof PodcastChannel || $entity instanceof Track) {
 			if ($size !== null) {
 				// Skip using cache in case the cover is requested in specific size
 				$result = $this->readCover($entity, $rootFolder, $size);
 			} else {
 				$dataAndHash = $this->getCoverAndHash($entity, $userId, $rootFolder);
 				$result = $dataAndHash['data'];
+			}
+			// A track without an embedded picture can still use the album's cover.
+			if ($result === null && $entity instanceof Track && $entity->getAlbumId() !== null) {
+				$album = $this->albumBusinessLayer->find($entity->getAlbumId(), $userId);
+				return $this->getCover($album, $userId, $rootFolder, $size, $allowPlaceholder);
 			}
 		} else {
 			// only placeholder is supported for any other Entity type
@@ -102,11 +108,11 @@ class CoverService {
 	}
 
 	/**
-	 * Get cover image of an album or and artist along with the image's hash
+	 * Get cover image along with the image's hash
 	 *
 	 * The hash is non-null only in case the cover is/was cached.
 	 *
-	 * @param Album|Artist|PodcastChannel $entity
+	 * @param Album|Artist|PodcastChannel|Track $entity
 	 * @param string $userId
 	 * @param Folder $rootFolder
 	 * @return array{data: array{mimetype: string, content: string}|null, hash: string|null}
@@ -180,7 +186,7 @@ class CoverService {
 
 	/**
 	 * Cache the given cover image data
-	 * @param Album|Artist|PodcastChannel $entity
+	 * @param Album|Artist|PodcastChannel|Track $entity
 	 * @param string $userId
 	 * @param array $coverData
 	 * @return string|null Hash of the cached cover
@@ -207,8 +213,10 @@ class CoverService {
 				} catch (UniqueConstraintViolationException $ex) {
 					$this->logger->debug("Cover hash with key $hashKey is already cached");
 				}
-				// collection.json needs to be regenerated the next time it's fetched
-				$this->cache->remove($userId, 'collection');
+				// Track-specific covers aren't part of collection.json.
+				if (!($entity instanceof Track)) {
+					$this->cache->remove($userId, 'collection');
+				}
 			} else {
 				$this->logger->debug("Cover image of entity with key $hashKey is large ($size B), skip caching");
 			}
@@ -235,7 +243,7 @@ class CoverService {
 
 	/**
 	 * Read cover image from the entity-specific file or URL and scale it unless the caller opts out of it
-	 * @param Album|Artist|PodcastChannel $entity
+	 * @param Album|Artist|PodcastChannel|Track $entity
 	 * @param Folder $rootFolder
 	 * @param int $size Maximum size for the image to read, larger images are scaled down.
 	 *                  Special value DO_NOT_CROP_OR_SCALE can be used to opt out of
@@ -269,14 +277,14 @@ class CoverService {
 
 	/**
 	 * Read cover image from the file system
-	 * @param Album|Artist $entity
+	 * @param Album|Artist|Track $entity
 	 * @param Folder $rootFolder
 	 * @return array{mimetype: string, content: string}|null Image data in format accepted by \OCA\Music\Http\FileResponse
 	 */
 	private function readCoverFromLocalFile($entity, Folder $rootFolder) : ?array {
 		$response = null;
 
-		$coverId = $entity->getCoverFileId();
+		$coverId = $entity instanceof Track ? $entity->getFileId() : $entity->getCoverFileId();
 		if ($coverId > 0) {
 			$node = $rootFolder->getById($coverId)[0] ?? null;
 			if ($node instanceof File) {
@@ -293,7 +301,7 @@ class CoverService {
 				}
 			}
 
-			if ($response === null) {
+			if ($response === null && !($entity instanceof Track)) {
 				$class = \get_class($entity);
 				$this->logger->error("Requested cover not found for $class entity {$entity->getId()}, coverId=$coverId");
 			}
@@ -423,6 +431,8 @@ class CoverService {
 	private static function getHashKey(Entity $entity) : string {
 		if ($entity instanceof Album) {
 			return 'album_cover_hash_' . $entity->getId();
+		} elseif ($entity instanceof Track) {
+			return 'track_cover_hash_' . $entity->getId() . '_' . $entity->getFileModTime();
 		} elseif ($entity instanceof Artist) {
 			return 'artist_cover_hash_' . $entity->getId();
 		} elseif ($entity instanceof PodcastChannel) {

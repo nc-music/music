@@ -442,7 +442,12 @@ class Track extends Entity {
 	 */
 	public function toSubsonicApi(IL10N $l10n, array $ignoredArticles, bool $legacyCompatibilityMode) : array {
 		$album = $this->getAlbum() ?? new Album();
-		$hasCoverArt = !empty($album->getCoverFileId());
+		$coverArt = null;
+		if (!empty($album->getCoverFileId())) {
+			// The unnamed album can group unrelated tracks with different embedded pictures.
+			// Clients cache covers by this ID, independently of the song and album IDs.
+			$coverArt = StringUtil::isNonEmptyString($album->getName()) ? $album->getPrefixedId() : $this->getPrefixedId();
+		}
 
 		$result = [
 			'id'              => $this->getPrefixedId(),
@@ -475,7 +480,7 @@ class Track extends Entity {
 			'comment'         => $this->getComment() ?: null, // OpenSubsonic
 			'contributors'    => $legacyCompatibilityMode ? null : $this->buildContributors(), // OpenSubsonic
 			'displayComposer' => $this->getComposerName() ?: null, // OpenSubsonic
-			'coverArt'        => !$hasCoverArt ? null : $album->getPrefixedId(),
+			'coverArt'        => $coverArt,
 			'playCount'       => $this->getPlayCount(),
 			'played'          => Util::formatZuluDateTime($this->getLastPlayed()) ?? '', // OpenSubsonic
 			'sortName'        => StringUtil::splitPrefixAndBasename($this->getTitle(), $ignoredArticles)['basename'], // OpenSubsonic

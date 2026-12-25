@@ -23,6 +23,36 @@ class TrackTest extends \PHPUnit\Framework\TestCase {
 		$this->l10n = $this->getMockBuilder(\OCP\IL10N::class)->getMock();
 	}
 
+	public function testSubsonicUsesDistinctCoversForTracksOnTheUnnamedAlbum() : void {
+		$album = new Album();
+		$album->setId(7);
+		$album->setCoverFileId(101);
+		$track = new Track();
+		$track->setAlbum($album);
+		$track->setAlbumId($album->getId());
+
+		foreach ([1, 2, 3] as $id) {
+			$track->setId($id);
+			$song = $track->toSubsonicApi($this->l10n, [], true);
+			$this->assertSame($track->getPrefixedId(), $song['coverArt']);
+			$this->assertSame($album->getPrefixedId(), $song['albumId']);
+			$this->assertSame($album->getPrefixedId(), $song['parent']);
+		}
+	}
+
+	public function testSubsonicKeepsNamedAlbumCoversAndOmitsMissingArt() : void {
+		$track = new Track();
+		$track->setId(1);
+		$album = new Album();
+		$album->setId(7);
+		$track->setAlbum($album);
+		$this->assertNull($track->toSubsonicApi($this->l10n, [], false)['coverArt']);
+
+		$album->setName('Studio album');
+		$album->setCoverFileId(101);
+		$this->assertSame($album->getPrefixedId(), $track->toSubsonicApi($this->l10n, [], false)['coverArt']);
+	}
+
 	public function testToShivaApi() {
 		$track = new Track();
 		$track->setId(1);
