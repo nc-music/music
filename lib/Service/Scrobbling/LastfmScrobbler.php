@@ -125,6 +125,22 @@ class LastfmScrobbler extends ExternalScrobbler {
 		}
 	}
 
+	public function unsetNowPlaying(Track $track, string $client): void {
+		$userId = $track->getUserId();
+		$sessionKey = $this->getApiSession($userId);
+		if (!$sessionKey) {
+			return;
+		}
+
+		// This API method is not documented in the Last.fm API docs, but it was mentioned in Last.fm's announcement
+		// https://support.last.fm/t/api-update-pro-will-not-be-required-to-use-scrobbling-methods/121188
+		$xml = $this->execRequest($this->generateMethodParams('track.removeNowPlaying', ['sk' => $sessionKey]));
+
+		if ((string)$xml['status'] !== 'ok') {
+			$this->logger->warning("Failed to unset now playing track on {$this->name}, error: {$xml->error['code']} '{$xml->error}'");
+		}
+	}
+
 	public function getTokenRequestUrl(): ?string {
 		$apiKey = $this->getApiKey();
 		if (!$apiKey) {

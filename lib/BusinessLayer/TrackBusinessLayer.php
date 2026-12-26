@@ -285,6 +285,10 @@ class TrackBusinessLayer extends BusinessLayer implements IScrobbler {
 		$this->cache->set($track->getUserId(), 'nowPlaying', \json_encode($data), true);
 	}
 
+	public function unsetNowPlaying(Track $track, string $client) : void {
+		$this->cache->remove($track->getUserId(), 'nowPlaying');
+	}
+
 	/**
 	 * Drop the "now playing" state of the user, e.g. when a client reports that it has stopped playing
 	 */

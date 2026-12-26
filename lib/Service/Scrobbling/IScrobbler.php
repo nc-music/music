@@ -25,4 +25,6 @@ interface IScrobbler {
 
 	/** @see self::recordTrackPlayed for the parameters */
 	public function setNowPlaying(Track $track, string $client, ?\DateTime $timeOfPlay = null) : void;
+
+	public function unsetNowPlaying(Track $track, string $client) : void;
 }

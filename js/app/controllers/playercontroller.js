@@ -152,12 +152,18 @@ function ($scope, $rootScope, playQueueService, Audio, gettextCatalog, Restangul
 
 	/**
 	 * Update the "Now playing" status for the current track on the server.
-	 * This is visible in the Subsonic API and on Last.fm (if connected).
+	 * This is visible in the Subsonic and Ampache APIs and on Last.fm and/or ListenBrainz (if connected).
 	 */
 	function publishNowPlaying() {
 		if ($scope.currentTrack?.type === 'song') {
 			nowPlayingLatestUpdateTime = Date.now();
 			Restangular.one('tracks', $scope.currentTrack.id).all('playing').post();
+		}
+	}
+
+	function clearNowPlaying() {
+		if ($scope.currentTrack?.type === 'song') {
+			Restangular.one('tracks', $scope.currentTrack.id).all('playing').remove();
 		}
 	}
 
@@ -389,6 +395,7 @@ function ($scope, $rootScope, playQueueService, Audio, gettextCatalog, Restangul
 
 	$scope.stop = function() {
 		scrobbleCurrentTrackIfAppropriate();
+		clearNowPlaying();
 		$scope.player.stop();
 		$scope.currentTrack = null;
 		$rootScope.playing = false;

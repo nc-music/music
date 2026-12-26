@@ -37,4 +37,10 @@ class AggregateScrobbler implements IScrobbler {
 			$scrobbler->setNowPlaying($track, $client, $timeOfPlay);
 		}
 	}
+
+	public function unsetNowPlaying(Track $track, string $client): void {
+		foreach ($this->scrobblers as $scrobbler) {
+			$scrobbler->unsetNowPlaying($track, $client);
+		}
+	}
 }

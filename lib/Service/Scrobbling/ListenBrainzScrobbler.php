@@ -60,6 +60,13 @@ class ListenBrainzScrobbler extends ExternalScrobbler {
 		$this->submitListen('playing_now', $track, $client, null);
 	}
 
+	public function unsetNowPlaying(Track $track, string $client): void {
+		$token = $this->getApiSession($track->getUserId());
+		if ($token) {
+			$this->execRequest('/1/playing-now/delete', $token, ['client' => $client]);
+		}
+	}
+
 	private function submitListen(string $listenType, Track $track, string $client, ?int $timestamp) : void {
 
 		$userId = $track->getUserId();

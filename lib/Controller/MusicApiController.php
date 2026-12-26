@@ -42,6 +42,8 @@ use OCP\IRequest;
 
 class MusicApiController extends Controller {
 
+	private const WEB_CLIENT_ID = 'nc-music';
+
 	public function __construct(
 		string $appName,
 		IRequest $request,
@@ -267,7 +269,7 @@ class MusicApiController extends Controller {
 	public function scrobble(int $trackId) : JSONResponse {
 		try {
 			$track = $this->trackBusinessLayer->find($trackId, $this->user());
-			$this->scrobbler->recordTrackPlayed($track, 'nc-music');
+			$this->scrobbler->recordTrackPlayed($track, self::WEB_CLIENT_ID);
 			return new JSONResponse(['success' => true]);
 		} catch (BusinessLayerException $e) {
 			return new ErrorResponse(Http::STATUS_NOT_FOUND);
@@ -279,8 +281,25 @@ class MusicApiController extends Controller {
 	public function setPlayingTrack(int $trackId) : JSONResponse {
 		try {
 			$track = $this->trackBusinessLayer->find($trackId, $this->user());
-			$this->scrobbler->setNowPlaying($track, 'nc-music');
+			$this->scrobbler->setNowPlaying($track, self::WEB_CLIENT_ID);
 			return new JSONResponse(['success' => true]);
+		} catch (BusinessLayerException $e) {
+			return new ErrorResponse(Http::STATUS_NOT_FOUND);
+		}
+	}
+
+	#[NoAdminRequired]
+	#[NoCSRFRequired]
+	public function unsetPlayingTrack(int $trackId) : JSONResponse {
+		try {
+			$track = $this->trackBusinessLayer->find($trackId, $this->user());
+			$nowPlaying = $this->trackBusinessLayer->getNowPlaying($this->user());
+			if ($nowPlaying === null || $nowPlaying['track']->getId() !== $track->getId() || $nowPlaying['client'] !== self::WEB_CLIENT_ID) {
+				return new JSONResponse(['success' => false, 'message' => 'Not the current "now playing" track']);
+			} else {
+				$this->scrobbler->unsetNowPlaying($track, self::WEB_CLIENT_ID);
+				return new JSONResponse(['success' => true]);
+			}
 		} catch (BusinessLayerException $e) {
 			return new ErrorResponse(Http::STATUS_NOT_FOUND);
 		}
