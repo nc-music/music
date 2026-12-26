@@ -294,6 +294,7 @@ class ArtistMapper extends BaseMapper {
 		return $rows;
 	}
 
+	public const VARIOUS_ARTISTS_NAME = 'Various Artists';
 	public const VARIOUS_ARTISTS_MBID = '89ad4ac3-39f7-470e-963a-56509c546377';
 
 	/**
@@ -302,7 +303,7 @@ class ArtistMapper extends BaseMapper {
 	 * if this can be detected from the MBID.
 	 */
 	public function getVariousArtistsId(string $userId) : int {
-		$name = 'Various Artists';
+		$name = self::VARIOUS_ARTISTS_NAME;
 		$hash = \hash('md5', \mb_strtolower($name));
 
 		$nameMatches = $this->findIdsAndMbidsByHash($hash, $userId);

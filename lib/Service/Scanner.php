@@ -261,7 +261,7 @@ class Scanner extends PublicEmitter {
 		if (!StringUtil::isNonEmptyString($meta['album_artist'])) {
 			if ($meta['compilation']) {
 				// if the album is a compilation, then default to setting the album artist as "Various Artists"
-				$meta['album_artist'] = 'Various Artists';
+				$meta['album_artist'] = ArtistMapper::VARIOUS_ARTISTS_NAME;
 			} else {
 				$meta['album_artist'] = $meta['artist'];
 				$meta['album_artist_uncertain'] = true;
@@ -363,8 +363,11 @@ class Scanner extends PublicEmitter {
 			ExtractorGetID3::getFirstOfTags($fileInfo, ['MusicBrainz Release Group Id', 'musicbrainz_releasegroupid'])
 		);
 
-		// default MusicBrainz Release Artist Id for compilation albums to the MusicBrainz Various Artists Id
-		if ($meta['compilation'] && empty($meta['mb_release_artist_id'])) {
+		// default MusicBrainz Release Artist Id for compilation albums from "Various Artists" to the MusicBrainz Various Artists Id
+		if ($meta['compilation']
+			&& empty($meta['mb_release_artist_id'])
+			&& StringUtil::caselessEqual($meta['album_artist'], ArtistMapper::VARIOUS_ARTISTS_NAME)
+		) {
 			$meta['mb_release_artist_id'] = ArtistMapper::VARIOUS_ARTISTS_MBID;
 		}
 
