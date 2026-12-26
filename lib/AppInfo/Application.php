@@ -25,7 +25,6 @@ use OCA\Music\Event\ShareEventListener;
 use OCA\Music\Event\UserEventListener;
 use OCA\Music\Middleware\AmpacheMiddleware;
 use OCA\Music\Middleware\SubsonicMiddleware;
-use OCA\Music\Service\CoverService;
 use OCA\Music\Service\LibrarySettings;
 use OCA\Music\Service\Scrobbling\AggregateScrobbler;
 use OCA\Music\Service\Scrobbling\IScrobbler;
@@ -39,7 +38,6 @@ use OCP\AppFramework\Services\IInitialState;
 use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IConfig;
 use OCP\IRequest;
-use OCP\ISession;
 use OCP\IURLGenerator;
 use OCP\Security\IContentSecurityPolicyManager;
 use OCP\Security\ICrypto;
@@ -77,11 +75,8 @@ class Application extends App implements IBootstrap {
 
 		if ($userId !== null) {
 			$libSettings = $this->get(LibrarySettings::class);
-			$coverService = $this->get(CoverService::class);
-			$session = $this->get(ISession::class);
 
 			$initialState->provideLazyInitialState('ignored_articles', fn () => $libSettings->getIgnoredArticles($userId));
-			$initialState->provideLazyInitialState('cover_access_token', fn () => $coverService->getAccessToken($userId, $session));
 		}
 	}
 

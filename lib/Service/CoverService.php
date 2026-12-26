@@ -466,11 +466,14 @@ class CoverService {
 			$token = Random::secure(32);
 			$session->set('music.cover_access_token', $token);
 		}
-		// Store the token also to our onw database table to be able to verify the passed token
-		// later without the user session.
+		// Store the token also to our own database table to be able to verify the passed token later
+		// without the user session. Write it only if it isn't already the active one: another session
+		// may have replaced it, or the cache may have been cleared.
 		// It might be neater to use a dedicated DB table for this, but the generic cache table
 		// will do, at least for now.
-		$this->cache->set($userId, 'cover_access_token', $token, true);
+		if ($this->cache->get($userId, 'cover_access_token') !== $token) {
+			$this->cache->set($userId, 'cover_access_token', $token, true);
+		}
 		return $token;
 	}
 
