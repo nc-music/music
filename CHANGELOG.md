@@ -15,7 +15,7 @@
 - Subsonic API: Allow each song on "Unknown Album" to have its own embedded cover art
   [#211](https://github.com/nc-music/music/pull/211) @paroj
 - The access token for the cover images is now initialized only when opening the Music app and not on every page of the cloud, and it's written to the database only when changed
-  [#212](https://github.com/nc-music/music/issues/212)
+  [#212](https://github.com/nc-music/music/issues/212) @blizzz
 
 ### Fixed
 - Translations not shown for languages having a two-part language code. The most notable examples were "zh-CN" (Simplified Chinese) and "de-DE" (German, formal). (since Music v3.2.0)
