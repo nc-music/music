@@ -1500,9 +1500,9 @@ msgid "The configured library path contains {{ $count }} unscanned audio file."
 msgid_plural ""
 "The configured library path contains {{ $count }} unscanned audio files."
 msgstr[0] ""
-"Määritetyssä kirjastopolussa on {{ $count }} skannamaton äänitiedosto."
+"Määritetyssä kirjastopolussa on {{ $count }} skannaamaton äänitiedosto."
 msgstr[1] ""
-"Määritetyssä kirjastopolussa on {{ $count }} skannamatonta äänitiedostoa."
+"Määritetyssä kirjastopolussa on {{ $count }} skannaamatonta äänitiedostoa."
 
 #: js/app/services/playlistfileservice.ts:24
 #: js/app/services/podcastservice.ts:70
