@@ -91,4 +91,34 @@ class LibrarySettingsTest extends TestCase {
 		$this->assertTrue($this->librarySettings->pathBelongsToMusicLibrary('/ncuser/files/song.mp3', $this->userId));
 		$this->assertTrue($this->librarySettings->pathBelongsToMusicLibrary('/ncuser/files/x/y.flac', $this->userId));
 	}
+
+	public function testExcludedPathIsNotBelonging() : void {
+		$this->userValues = ['path' => '/Shared/Music/', 'excluded_paths' => '["/Shared/Music/Excluded"]'];
+
+		$this->assertFalse($this->librarySettings->pathBelongsToMusicLibrary('/ncuser/files/Shared/Music/Excluded/song.mp3', $this->userId));
+		$this->assertTrue($this->librarySettings->pathBelongsToMusicLibrary('/ncuser/files/Shared/Music/Included/song.mp3', $this->userId));
+	}
+
+	public function testRelativeExcludedPathIsNotBelonging() : void {
+		$this->userValues = ['path' => '/Shared/Music/', 'excluded_paths' => '["Excluded"]'];
+
+		$this->assertFalse($this->librarySettings->pathBelongsToMusicLibrary('/ncuser/files/Shared/Music/Excluded/song.mp3', $this->userId));
+		$this->assertTrue($this->librarySettings->pathBelongsToMusicLibrary('/ncuser/files/Shared/Music/Included/song.mp3', $this->userId));
+	}
+
+	public function testExcludedPathWithWildcardsIsNotBelonging() : void {
+		$this->userValues = [
+			'path' => '/Shared/Music/',
+			'excluded_paths' => '["/Shared/Music/?xcluded", "*/sub1/sub2", "/Shared/**/ExcludedAnywhere"]'
+		];
+
+		$this->assertFalse($this->librarySettings->pathBelongsToMusicLibrary('/ncuser/files/Shared/Music/Excluded/song.mp3', $this->userId));
+		$this->assertTrue($this->librarySettings->pathBelongsToMusicLibrary('/ncuser/files/Shared/Music/Eexcluded/song.mp3', $this->userId));
+
+		$this->assertFalse($this->librarySettings->pathBelongsToMusicLibrary('/ncuser/files/Shared/Music/sub0/sub1/sub2/song.mp3', $this->userId));
+		$this->assertTrue($this->librarySettings->pathBelongsToMusicLibrary('/ncuser/files/Shared/Music/sub1/sub2/song.mp3', $this->userId));
+
+		$this->assertTrue($this->librarySettings->pathBelongsToMusicLibrary('/ncuser/files/Shared/Music/sub1/sub2/sub3/sub4/song.mp3', $this->userId));
+		$this->assertFalse($this->librarySettings->pathBelongsToMusicLibrary('/ncuser/files/Shared/Music/sub1/ExcludedAnywhere/sub3/sub4/song.mp3', $this->userId));
+	}
 }
