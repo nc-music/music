@@ -36,7 +36,7 @@ l10n-extract:
 
 l10n-compile: l10n-clone
 	npm run l10n-compile
-	cd ../l10n && perl l10n.pl music write
+	cd ../l10n && perl l10n.pl music write && dos2unix *.js*
 
 # releasing
 release:
