@@ -51,7 +51,7 @@ class ScrobblerAdmin implements MusicAdminSection {
 		noteEl.insertAdjacentHTML('afterbegin', `
 		<div class="scrobbler-no-settings">
 			<h3>${escape(this.#name)}</h3>
-			<p>${t('music', '{service} does not require any server-wide keys or settings. Each user should set their API token in the Settings view of the Music app.', { service: this.#name })}</p>
+			<p>${t('music', '{service} does not require any server-wide keys or settings. Each user should set their user token in the Settings view of the Music app.', { service: this.#name })}</p>
 		</div>
 `);
 		return noteEl;

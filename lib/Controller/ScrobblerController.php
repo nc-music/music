@@ -81,7 +81,7 @@ class ScrobblerController extends Controller {
 			$params['name'] = $sessionName;
 			$params['link'] = $scrobbler->getApiSessionLink($this->userId) ?: '';
 			$params['headline'] = $this->l10n->t('All Set!');
-			$params['instructions'] = $this->l10n->t('Your streams will be scrobbled to %s.', [$scrobbler->getName()]);
+			$params['instructions'] = $this->l10n->t('Your plays will be scrobbled to %s.', [$scrobbler->getName()]);
 			$params['getsession_response'] = '';
 		} catch (ScrobbleServiceException $e) {
 			$params['headline'] = $this->l10n->t('Authentication failure');

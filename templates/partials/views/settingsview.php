@@ -223,23 +223,23 @@
 		</div>
 	</div>
 	<div ng-repeat="scrobbler in settings.scrobblers">
-		<h2 translate-params-service="scrobbler.service" translate>{{service}} integration</h2>
+		<h2 translate translate-params-service="scrobbler.service">{{service}} integration</h2>
 		<div>
-			<p ng-hide="scrobbler.configured" translate>
-				The server administrator can configure your server for scrobbling, see the <strong>Admin</strong> section below.
+			<p ng-hide="scrobbler.configured" translate translate-params-service="scrobbler.service">
+				The server administrator can configure your server to enable scrobbling to {{service}}, see the <strong>Admin</strong> section below.
 			</p>
 			<p ng-show="scrobbler.configured && !scrobbler.hasSession && !scrobbler.manualTokenEntry" translate translate-params-service="scrobbler.service">
-				Click <strong>Connect</strong> to scrobble your streams to {{service}}.
+				Click <strong>Connect</strong> to scrobble your plays to {{service}}.
 			</p>
 			<p ng-show="scrobbler.configured && !scrobbler.hasSession && scrobbler.manualTokenEntry" translate translate-params-service="scrobbler.service">
-				Enter your {{service}} user token to scrobble your streams.
+				Enter your {{service}} user token to scrobble your plays.
 			</p>
 			<p ng-show="scrobbler.configured && scrobbler.hasSession" translate
 				translate-params-service="scrobbler.service"
 				translate-params-account-name="scrobbler.sessionName"
 				translate-params-session-link="scrobbler.sessionLink"
 			>
-				Your streamings will be scrobbled to the {{service}} account <a href="{{sessionLink}}" target="_blank">{{accountName}}</a>. Click <strong>Disconnect</strong> to stop scrobbling.
+				Your plays will be scrobbled to the {{service}} account <a href="{{sessionLink}}" target="_blank">{{accountName}}</a>. Click <strong>Disconnect</strong> to stop scrobbling.
 			</p>
 		</div>
 		<input type="password" ng-show="scrobbler.configured && !scrobbler.hasSession && scrobbler.manualTokenEntry"

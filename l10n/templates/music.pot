@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nc-music 3.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/nc-music/music/issues\n"
-"POT-Creation-Date: 2026-08-28 23:15+0300\n"
+"POT-Creation-Date: 2026-12-27 16:28+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -28,7 +28,7 @@ msgstr ""
 msgid "(Last.fm has not been set up)"
 msgstr ""
 
-#: js/app/controllers/views/advancedsearchviewcontroller.js:387 Db/Genre.php:85
+#: js/app/controllers/views/advancedsearchviewcontroller.js:387 Db/Genre.php:87
 msgid "(Unknown genre)"
 msgstr ""
 
@@ -128,7 +128,7 @@ msgstr ""
 msgid "Abort"
 msgstr ""
 
-#: templates/partials/views/settingsview.php:247
+#: templates/partials/views/settingsview.php:262
 msgid "About"
 msgstr ""
 
@@ -156,7 +156,7 @@ msgstr ""
 msgid "Add tracks with drag and drop from Albums or other playlists"
 msgstr ""
 
-#: templates/partials/views/settingsview.php:236
+#: templates/partials/views/settingsview.php:251
 msgid "Admin"
 msgstr ""
 
@@ -181,13 +181,13 @@ msgstr ""
 msgid "After"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:643
+#: js/app/controllers/playercontroller.js:655
 #: templates/partials/sidebar/radiostationdetails.php:68
-#: templates/partials/sidebar/trackdetails.php:65
+#: templates/partials/sidebar/trackdetails.php:71
 msgid "Album"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:636
+#: js/app/controllers/playercontroller.js:648
 #: templates/partials/navigation.php:9
 #: templates/partials/sidebar/artistdetails.php:14 musicwidget.ts:56
 msgid "Albums"
@@ -201,10 +201,10 @@ msgstr ""
 msgid "All channels were already up-to-date"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:639
+#: js/app/controllers/playercontroller.js:651
 #: templates/partials/navigation.php:22
 #: templates/partials/views/alltracksview.php:4
-#: Controller/AmpacheController.php:1606 musicwidget.ts:59
+#: Controller/AmpacheController.php:1892 musicwidget.ts:59
 msgid "All tracks"
 msgstr ""
 
@@ -247,15 +247,15 @@ msgstr ""
 msgid "Articles to ignore on artist names"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:644
+#: js/app/controllers/playercontroller.js:656
 #: templates/partials/sidebar/radiostationdetails.php:65
-#: templates/partials/sidebar/trackdetails.php:62
+#: templates/partials/sidebar/trackdetails.php:68
 msgid "Artist"
 msgstr ""
 
 #: templates/partials/sidebar/albumdetails.php:14
 #: templates/partials/sidebar/smartlistfilters.php:25
-#: Controller/SubsonicController.php:214
+#: Controller/SubsonicController.php:220
 msgid "Artists"
 msgstr ""
 
@@ -286,7 +286,7 @@ msgid_plural "Changes were loaded for {{ count }} channels"
 msgstr[0] ""
 msgstr[1] ""
 
-#: js/app/controllers/playercontroller.js:648
+#: js/app/controllers/playercontroller.js:660
 msgid "Channel"
 msgstr ""
 
@@ -294,8 +294,8 @@ msgstr ""
 msgid "Check the filter values"
 msgstr ""
 
-#: templates/partials/views/settingsview.php:229
-msgid "Click <strong>Connect</strong> to scrobble your streams to {{service}}."
+#: templates/partials/views/settingsview.php:231
+msgid "Click <strong>Connect</strong> to scrobble your plays to {{service}}."
 msgstr ""
 
 #: templates/main.php:75
@@ -341,7 +341,7 @@ msgstr ""
 msgid "Composers"
 msgstr ""
 
-#: templates/partials/views/settingsview.php:232
+#: templates/partials/views/settingsview.php:247
 msgid "Connect"
 msgstr ""
 
@@ -393,7 +393,7 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-#: templates/partials/views/settingsview.php:233
+#: templates/partials/views/settingsview.php:248
 msgid "Disconnect"
 msgstr ""
 
@@ -421,7 +421,11 @@ msgstr ""
 msgid "Ends with"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:649
+#: templates/partials/views/settingsview.php:234
+msgid "Enter your {{service}} user token to scrobble your plays."
+msgstr ""
+
+#: js/app/controllers/playercontroller.js:661
 msgid "Episode"
 msgstr ""
 
@@ -433,7 +437,7 @@ msgstr ""
 msgid "Error loading the feed URL, see the browser console for more details"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:108
+#: js/app/controllers/playercontroller.js:109
 msgid "Error playing URL:"
 msgstr ""
 
@@ -463,14 +467,18 @@ msgstr ""
 msgid "Failed to add tracks to the playlist"
 msgstr ""
 
-#: js/app/controllers/maincontroller.js:133
+#: js/app/controllers/maincontroller.js:135
 msgid ""
 "Failed to check for new audio files (error {{ code }}); check the server "
 "logs for details"
 msgstr ""
 
-#: js/app/controllers/views/settingsviewcontroller.js:339
+#: js/app/controllers/views/settingsviewcontroller.js:363
 msgid "Failed to clear scrobbling session."
+msgstr ""
+
+#: js/app/controllers/views/settingsviewcontroller.js:332
+msgid "Failed to connect scrobbling session."
 msgstr ""
 
 #: js/app/services/playlistservice.ts:33
@@ -573,12 +581,12 @@ msgstr ""
 msgid "Flat layout"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:645
+#: js/app/controllers/playercontroller.js:657
 msgid "Folder"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:637
-#: templates/partials/navigation.php:15 Controller/SubsonicController.php:215
+#: js/app/controllers/playercontroller.js:649
+#: templates/partials/navigation.php:15 Controller/SubsonicController.php:221
 #: musicwidget.ts:57
 msgid "Folders"
 msgstr ""
@@ -603,12 +611,12 @@ msgstr ""
 msgid "Generated {{ datetime }}"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:646
+#: js/app/controllers/playercontroller.js:658
 #: templates/partials/sidebar/radiostationdetails.php:51
 msgid "Genre"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:638
+#: js/app/controllers/playercontroller.js:650
 #: templates/partials/navigation.php:21
 #: templates/partials/sidebar/smartlistfilters.php:18 musicwidget.ts:58
 msgid "Genres"
@@ -628,8 +636,8 @@ msgstr ""
 
 #: templates/partials/sidebar/smartlistfilters.php:66
 msgid ""
-"Hint: To list tracks with more refined criteria, try <a "
-"href=\"{{url}}\">Advanced search</a>"
+"Hint: To list tracks with more refined criteria, try <a href=\"{{url}}"
+"\">Advanced search</a>"
 msgstr ""
 
 #: templates/partials/sidebar/smartlistfilters.php:50
@@ -715,8 +723,8 @@ msgstr ""
 msgid "Internal server error"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:619
-#: js/app/controllers/playercontroller.js:641
+#: js/app/controllers/playercontroller.js:627
+#: js/app/controllers/playercontroller.js:653
 #: js/app/services/playlistfileservice.ts:131
 #: templates/partials/navigation.php:24 musicwidget.ts:61
 msgid "Internet radio"
@@ -825,8 +833,8 @@ msgstr ""
 msgid "More than (x) days ago"
 msgstr ""
 
-#: templates/partials/views/settingsview.php:252 Dashboard/MusicWidget.php:41
-#: Settings/AdminSection.php:37
+#: templates/partials/views/settingsview.php:267 Dashboard/MusicWidget.php:41
+#: Settings/AdminSection.php:38
 msgid "Music"
 msgstr ""
 
@@ -837,7 +845,7 @@ msgstr ""
 #: templates/partials/sidebar/albumdetails.php:44
 #: templates/partials/sidebar/artistdetails.php:61
 #: templates/partials/sidebar/radiostationdetails.php:74
-#: templates/partials/sidebar/trackdetails.php:71 Service/AdvSearchRules.php:78
+#: templates/partials/sidebar/trackdetails.php:77 Service/AdvSearchRules.php:78
 #: Service/AdvSearchRules.php:126 Service/AdvSearchRules.php:171
 msgid "MusicBrainz"
 msgstr ""
@@ -907,8 +915,9 @@ msgstr ""
 msgid "Normal layout"
 msgstr ""
 
-#: js/app/factories/libraryfactory.ts:89 Controller/ScrobblerController.php:57
-#: Controller/ScrobblerController.php:98
+#: js/app/factories/libraryfactory.ts:89 Controller/ScrobblerController.php:63
+#: Controller/ScrobblerController.php:111
+#: Controller/ScrobblerController.php:137
 msgid "Not logged in"
 msgstr ""
 
@@ -966,8 +975,8 @@ msgstr ""
 msgid "Number of tracks on albums"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:664
-#: js/app/controllers/playercontroller.js:673
+#: js/app/controllers/playercontroller.js:676
+#: js/app/controllers/playercontroller.js:685
 msgid "Off"
 msgstr ""
 
@@ -1027,11 +1036,11 @@ msgstr ""
 msgid "Playback rate"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:334
+#: js/app/controllers/playercontroller.js:341
 msgid "Playback speed not adjustable for the current song"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:647 Service/AdvSearchRules.php:74
+#: js/app/controllers/playercontroller.js:659 Service/AdvSearchRules.php:74
 #: Service/AdvSearchRules.php:75 Service/AdvSearchRules.php:122
 #: Service/AdvSearchRules.php:123 Service/AdvSearchRules.php:167
 #: Service/AdvSearchRules.php:168 playlisttabview.js:114 playlisttabview.js:137
@@ -1047,7 +1056,7 @@ msgstr ""
 msgid "Playlist or folder not found"
 msgstr ""
 
-#: templates/partials/views/settingsview.php:259
+#: templates/partials/views/settingsview.php:274
 msgid ""
 "Please report any bugs and issues to the <a href=\"{{issueTrackerUrl}}\" "
 "target=\"_blank\">issue tracker</a>"
@@ -1061,7 +1070,7 @@ msgstr ""
 msgid "Podcast channels exported to file {{ path }}"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:642
+#: js/app/controllers/playercontroller.js:654
 #: js/app/services/podcastservice.ts:172 templates/partials/navigation.php:32
 #: musicwidget.ts:62
 msgid "Podcasts"
@@ -1085,7 +1094,7 @@ msgstr ""
 msgid "Radio station"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:277
+#: js/app/controllers/playercontroller.js:284
 msgid "Radio station not found"
 msgstr ""
 
@@ -1149,7 +1158,7 @@ msgstr ""
 msgid "Remove track from playlist"
 msgstr ""
 
-#: js/app/controllers/maincontroller.js:174
+#: js/app/controllers/maincontroller.js:176
 msgid "Remove unavailable files"
 msgstr ""
 
@@ -1157,7 +1166,7 @@ msgstr ""
 msgid "Rename"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:669
+#: js/app/controllers/playercontroller.js:681
 #: templates/partials/controls.php:73
 msgid "Repeat"
 msgstr ""
@@ -1310,7 +1319,7 @@ msgstr ""
 msgid "Show more…"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:663
+#: js/app/controllers/playercontroller.js:675
 #: templates/partials/controls.php:71
 msgid "Shuffle"
 msgstr ""
@@ -1319,7 +1328,7 @@ msgstr ""
 msgid "Similar to"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:640
+#: js/app/controllers/playercontroller.js:652
 #: templates/partials/navigation.php:41
 #: templates/partials/views/smartlistview.php:4
 msgid "Smart playlist"
@@ -1329,7 +1338,7 @@ msgstr ""
 msgid "Smart playlist filters"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:470
+#: js/app/controllers/playercontroller.js:478
 msgid "Some not playable tracks were skipped."
 msgstr ""
 
@@ -1384,14 +1393,14 @@ msgstr ""
 msgid "Strict"
 msgstr ""
 
-#: templates/partials/views/settingsview.php:257
+#: templates/partials/views/settingsview.php:272
 msgid "Support the development of Music"
 msgstr ""
 
 #: templates/partials/sidebar/albumdetails.php:41
 #: templates/partials/sidebar/artistdetails.php:47
 #: templates/partials/sidebar/radiostationdetails.php:71
-#: templates/partials/sidebar/trackdetails.php:68
+#: templates/partials/sidebar/trackdetails.php:74
 msgid "Tags"
 msgstr ""
 
@@ -1399,7 +1408,7 @@ msgstr ""
 msgid "Technical"
 msgstr ""
 
-#: js/app/controllers/views/settingsviewcontroller.js:366
+#: js/app/controllers/views/settingsviewcontroller.js:390
 msgid "Text copied to clipboard"
 msgstr ""
 
@@ -1470,8 +1479,8 @@ msgstr ""
 
 #: templates/partials/views/settingsview.php:228
 msgid ""
-"The server administrator can configure your server for scrobbling, see the "
-"<strong>Admin</strong> section below."
+"The server administrator can configure your server to enable scrobbling to "
+"{{service}}, see the <strong>Admin</strong> section below."
 msgstr ""
 
 #: templates/partials/views/settingsview.php:81
@@ -1521,9 +1530,9 @@ msgstr ""
 msgid "Total length"
 msgstr ""
 
-#: js/app/controllers/playercontroller.js:676
+#: js/app/controllers/playercontroller.js:688
 #: templates/partials/sidebar/radiostationdetails.php:62
-#: templates/partials/sidebar/trackdetails.php:59
+#: templates/partials/sidebar/trackdetails.php:65
 msgid "Track"
 msgstr ""
 
@@ -1557,7 +1566,7 @@ msgid "URL"
 msgstr ""
 
 #: js/app/services/playlistfileservice.ts:48
-#: js/app/services/podcastservice.ts:61 Controller/ScrobblerController.php:48
+#: js/app/services/podcastservice.ts:61 Controller/ScrobblerController.php:54
 msgid "Unexpected error"
 msgstr ""
 
@@ -1618,11 +1627,15 @@ msgstr ""
 msgid "User interface"
 msgstr ""
 
+#: templates/partials/views/settingsview.php:246
+msgid "User token"
+msgstr ""
+
 #: templates/partials/views/settingsview.php:218
 msgid "Username:"
 msgstr ""
 
-#: templates/partials/views/settingsview.php:238
+#: templates/partials/views/settingsview.php:253
 msgid ""
 "Users with administrator rights can find some server-wide settings of Music "
 "from <a href=\"{{adminUiUrl}}\" target=\"_blank\">Administrator settings</"
@@ -1660,10 +1673,11 @@ msgid ""
 "importing a playlist file containing one or more stream URLs."
 msgstr ""
 
-#: templates/partials/views/settingsview.php:230
+#: templates/partials/views/settingsview.php:237
 msgid ""
-"Your streams will be scrobbled to {{service}}. Click <strong>Disconnect</"
-"strong> to stop scrobbling."
+"Your plays will be scrobbled to the {{service}} account <a "
+"href=\"{{sessionLink}}\" target=\"_blank\">{{accountName}}</a>. Click "
+"<strong>Disconnect</strong> to stop scrobbling."
 msgstr ""
 
 #: templates/partials/views/advancedsearchview.php:10
@@ -1853,7 +1867,7 @@ msgstr ""
 msgid "updates checked"
 msgstr ""
 
-#: templates/partials/views/settingsview.php:253
+#: templates/partials/views/settingsview.php:268
 msgid "version history"
 msgstr ""
 
@@ -1905,7 +1919,7 @@ msgid_plural "{{ count }} genres"
 msgstr[0] ""
 msgstr[1] ""
 
-#: js/app/controllers/maincontroller.js:170
+#: js/app/controllers/maincontroller.js:172
 msgid ""
 "{{ count }} previously scanned file is no longer available. Remove it from "
 "the collection?"
@@ -1944,67 +1958,72 @@ msgid "{{artist}} appears on albums"
 msgstr ""
 
 #: templates/partials/views/settingsview.php:226
-msgid "{{service}} Integration"
+msgid "{{service}} integration"
 msgstr ""
 
-#: Controller/ScrobblerController.php:51
+#: Controller/ScrobblerController.php:57
 msgid "Please contact your server administrator for assistance."
 msgstr ""
 
-#: Controller/ScrobblerController.php:58
+#: Controller/ScrobblerController.php:64
 msgid "Please log in before attempting to authorize a scrobbler"
 msgstr ""
 
-#: Controller/ScrobblerController.php:66
+#: Controller/ScrobblerController.php:72
 msgid "Unknown Service"
 msgstr ""
 
-#: Controller/ScrobblerController.php:67 Controller/ScrobblerController.php:102
+#: Controller/ScrobblerController.php:73 Controller/ScrobblerController.php:115
+#: Controller/ScrobblerController.php:141
 #, php-format
 msgid "Unknown service %s"
 msgstr ""
 
-#: Controller/ScrobblerController.php:75
+#: Controller/ScrobblerController.php:83
 msgid "All Set!"
 msgstr ""
 
-#: Controller/ScrobblerController.php:76
+#: Controller/ScrobblerController.php:84
 #, php-format
-msgid "Your streams will be scrobbled to %s."
+msgid "Your plays will be scrobbled to %s."
 msgstr ""
 
-#: Controller/ScrobblerController.php:79
+#: Controller/ScrobblerController.php:87
 msgid "Authentication failure"
 msgstr ""
 
-#: Controller/ScrobblerController.php:80
+#: Controller/ScrobblerController.php:88
 msgid "Please review the error message prior to trying again."
 msgstr ""
 
-#: Controller/ScrobblerController.php:107
+#: Controller/ScrobblerController.php:146
 msgid "Check the error log for details."
 msgstr ""
 
-#: Controller/SettingController.php:180
+#: Controller/SettingController.php:161
+msgid "(unknown)"
+msgstr ""
+
+#: Controller/SettingController.php:175
 #, php-format
 msgid "Could not find Scrobbler with identifier '%s'"
 msgstr ""
 
-#: Controller/SettingController.php:185
+#: Controller/SettingController.php:183
 #, php-format
 msgid "Unable to update config file. Error from Server: '%s'"
 msgstr ""
 
-#: Controller/SettingController.php:189
+#: Controller/SettingController.php:187
 #, php-format
 msgid "Unexpected error. Error from server: '%s'"
 msgstr ""
 
-#: Db/Album.php:251
+#: Db/Album.php:261
 msgid "Unknown album"
 msgstr ""
 
-#: Db/Artist.php:151
+#: Db/Artist.php:157
 msgid "Unknown artist"
 msgstr ""
 
@@ -2240,7 +2259,7 @@ msgid_plural "%n Stars"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scrobble-getsession-result.php:21
+#: scrobble-getsession-result.php:26
 msgid "You can now close this window"
 msgstr ""
 
@@ -2251,31 +2270,37 @@ msgid ""
 "documented <a href=\"{url}\" target=\"_blank\">here</a>."
 msgstr ""
 
-#: ScrobblersAdmin.ts:38
+#: ScrobblersAdmin.ts:54
+msgid ""
+"{service} does not require any server-wide keys or settings. Each user "
+"should set their user token in the Settings view of the Music app."
+msgstr ""
+
+#: ScrobblersAdmin.ts:65
 msgid "API Key"
 msgstr ""
 
-#: ScrobblersAdmin.ts:39
+#: ScrobblersAdmin.ts:66
 msgid "API Secret"
 msgstr ""
 
-#: ScrobblersAdmin.ts:51
+#: ScrobblersAdmin.ts:79
 msgid "Show API Secret"
 msgstr ""
 
-#: ScrobblersAdmin.ts:56
+#: ScrobblersAdmin.ts:84
 msgid "Update API credentials for {service}"
 msgstr ""
 
-#: ScrobblersAdmin.ts:99
+#: ScrobblersAdmin.ts:124
 msgid "Updated {service} credentials!"
 msgstr ""
 
-#: ScrobblersAdmin.ts:129
+#: ScrobblersAdmin.ts:154
 msgid "Scrobbler Configuration"
 msgstr ""
 
-#: ScrobblersAdmin.ts:132
+#: ScrobblersAdmin.ts:157
 msgid ""
 "Configure API connection to begin scrobbling. Check the <a target=\"_blank\" "
 "href=\"{url}\">documentation</a> for more details."

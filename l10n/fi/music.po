@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ownCloud\n"
 "Report-Msgid-Bugs-To: https://github.com/nc-music/music/issues\n"
-"POT-Creation-Date: 2026-08-28 23:15+0300\n"
-"PO-Revision-Date: 2026-08-28 23:15+0300\n"
+"POT-Creation-Date: 2026-12-27 16:28+0200\n"
+"PO-Revision-Date: 2026-12-27 16:37+0200\n"
 "Last-Translator: Pauli Järvinen <pauli.jarvinen@gmail.com>\n"
 "Language-Team: Finnish (Finland) (http://www.transifex.com/owncloud-org/"
 "owncloud/language/fi_FI/)\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #: templates/partials/sidebar/albumdetails.php:36
 #: templates/partials/sidebar/artistdetails.php:42
@@ -27,9 +27,9 @@ msgstr "(Yhdistäminen Last.fm-palveluun epäonnistui)"
 msgid "(Last.fm has not been set up)"
 msgstr "(Last.fm-palvelua ei ole otettu käyttöön)"
 
-#: js/app/controllers/views/advancedsearchviewcontroller.js:387 Db/Genre.php:85
+#: js/app/controllers/views/advancedsearchviewcontroller.js:387 Db/Genre.php:87
 msgid "(Unknown genre)"
-msgstr "(Tuntumaton genre)"
+msgstr "(Tuntematon genre)"
 
 #: templates/fake-template.php:9 musicwidget.ts:244
 msgid "(library root)"
@@ -132,7 +132,7 @@ msgstr "<strong>VÄLILYÖNTI</strong> tai <strong>K</strong>"
 msgid "Abort"
 msgstr "Keskeytä"
 
-#: templates/partials/views/settingsview.php:247
+#: templates/partials/views/settingsview.php:262
 msgid "About"
 msgstr "Tietoja"
 
@@ -160,7 +160,7 @@ msgstr "Lisää manuaalisesti"
 msgid "Add tracks with drag and drop from Albums or other playlists"
 msgstr "Lisää kappaleita raahaamalla Albumeista tai muista soittolistoista"
 
-#: templates/partials/views/settingsview.php:236
+#: templates/partials/views/settingsview.php:251
 msgid "Admin"
 msgstr "Ylläpito"
 
@@ -189,13 +189,13 @@ msgstr "Tarkennettu haku"
 msgid "After"
 msgstr "Jälkeen"
 
-#: js/app/controllers/playercontroller.js:643
+#: js/app/controllers/playercontroller.js:655
 #: templates/partials/sidebar/radiostationdetails.php:68
-#: templates/partials/sidebar/trackdetails.php:65
+#: templates/partials/sidebar/trackdetails.php:71
 msgid "Album"
 msgstr "Albumi"
 
-#: js/app/controllers/playercontroller.js:636
+#: js/app/controllers/playercontroller.js:648
 #: templates/partials/navigation.php:9
 #: templates/partials/sidebar/artistdetails.php:14 musicwidget.ts:56
 msgid "Albums"
@@ -209,10 +209,10 @@ msgstr "Albumit esittäjältä {{artist}}"
 msgid "All channels were already up-to-date"
 msgstr "Kaikki kanavat olivat jo ajan tasalla"
 
-#: js/app/controllers/playercontroller.js:639
+#: js/app/controllers/playercontroller.js:651
 #: templates/partials/navigation.php:22
 #: templates/partials/views/alltracksview.php:4
-#: Controller/AmpacheController.php:1606 musicwidget.ts:59
+#: Controller/AmpacheController.php:1892 musicwidget.ts:59
 msgid "All tracks"
 msgstr "Kaikki kappaleet"
 
@@ -258,15 +258,15 @@ msgstr ""
 msgid "Articles to ignore on artist names"
 msgstr "Etuliitteet, joita ei huomioida artistin nimessä"
 
-#: js/app/controllers/playercontroller.js:644
+#: js/app/controllers/playercontroller.js:656
 #: templates/partials/sidebar/radiostationdetails.php:65
-#: templates/partials/sidebar/trackdetails.php:62
+#: templates/partials/sidebar/trackdetails.php:68
 msgid "Artist"
 msgstr "Esittäjä"
 
 #: templates/partials/sidebar/albumdetails.php:14
 #: templates/partials/sidebar/smartlistfilters.php:25
-#: Controller/SubsonicController.php:214
+#: Controller/SubsonicController.php:220
 msgid "Artists"
 msgstr "Esittäjät"
 
@@ -299,7 +299,7 @@ msgid_plural "Changes were loaded for {{ count }} channels"
 msgstr[0] "Yhdelle kanavalle ladattiin muutoksia"
 msgstr[1] "{{ count }} kanavalle ladattiin muutoksia"
 
-#: js/app/controllers/playercontroller.js:648
+#: js/app/controllers/playercontroller.js:660
 msgid "Channel"
 msgstr "Kanava"
 
@@ -307,10 +307,10 @@ msgstr "Kanava"
 msgid "Check the filter values"
 msgstr "Tarkista suodattimien arvot"
 
-#: templates/partials/views/settingsview.php:229
-msgid "Click <strong>Connect</strong> to scrobble your streams to {{service}}."
+#: templates/partials/views/settingsview.php:231
+msgid "Click <strong>Connect</strong> to scrobble your plays to {{service}}."
 msgstr ""
-"Napsauta <strong>Yhdistä</strong>, jotta voit scrobblata striimisi palveluun "
+"Napsauta <strong>”Yhdistä”</strong>, jotta toistosi kirjataan palveluun "
 "{{service}}."
 
 #: templates/main.php:75
@@ -356,7 +356,7 @@ msgstr "Kompakti asettelu"
 msgid "Composers"
 msgstr "Säveltäjät"
 
-#: templates/partials/views/settingsview.php:232
+#: templates/partials/views/settingsview.php:247
 msgid "Connect"
 msgstr "Yhdistä"
 
@@ -410,7 +410,7 @@ msgstr "Kuvaus (esim. sovelluksen nimi)"
 msgid "Details"
 msgstr "Tiedot"
 
-#: templates/partials/views/settingsview.php:233
+#: templates/partials/views/settingsview.php:248
 msgid "Disconnect"
 msgstr "Katkaise yhteys"
 
@@ -438,7 +438,11 @@ msgstr "Skannaa metatiedot"
 msgid "Ends with"
 msgstr "Päättyy"
 
-#: js/app/controllers/playercontroller.js:649
+#: templates/partials/views/settingsview.php:234
+msgid "Enter your {{service}} user token to scrobble your plays."
+msgstr "Syötä {{service}}-käyttäjän avain kirjataksesi kuuntelusi palveluun."
+
+#: js/app/controllers/playercontroller.js:661
 msgid "Episode"
 msgstr "Jakso"
 
@@ -452,7 +456,7 @@ msgstr ""
 "Syötteen URL-osoitteen lataamisessa tapahtui virhe; katso lisätietoja "
 "selaimen konsolista"
 
-#: js/app/controllers/playercontroller.js:108
+#: js/app/controllers/playercontroller.js:109
 msgid "Error playing URL:"
 msgstr "Virhe toistettaessa:"
 
@@ -484,7 +488,7 @@ msgstr ""
 msgid "Failed to add tracks to the playlist"
 msgstr "Kappaleita ei voitu lisätä soittolistaan"
 
-#: js/app/controllers/maincontroller.js:133
+#: js/app/controllers/maincontroller.js:135
 msgid ""
 "Failed to check for new audio files (error {{ code }}); check the server "
 "logs for details"
@@ -492,9 +496,13 @@ msgstr ""
 "Uusien äänitiedostojen tarkistaminen epäonnistui (virhe {{ code }}); "
 "lisätietoja palvelinlokeista"
 
-#: js/app/controllers/views/settingsviewcontroller.js:339
+#: js/app/controllers/views/settingsviewcontroller.js:363
 msgid "Failed to clear scrobbling session."
 msgstr "Scrobbling-istunnon poistaminen epäonnistui."
+
+#: js/app/controllers/views/settingsviewcontroller.js:332
+msgid "Failed to connect scrobbling session."
+msgstr "Scrobbling-istuntoa ei voitu muodostaa."
 
 #: js/app/services/playlistservice.ts:33
 msgid "Failed to create the playlist"
@@ -596,12 +604,12 @@ msgstr "Suotimet"
 msgid "Flat layout"
 msgstr "Litteä asettelu"
 
-#: js/app/controllers/playercontroller.js:645
+#: js/app/controllers/playercontroller.js:657
 msgid "Folder"
 msgstr "Kansio"
 
-#: js/app/controllers/playercontroller.js:637
-#: templates/partials/navigation.php:15 Controller/SubsonicController.php:215
+#: js/app/controllers/playercontroller.js:649
+#: templates/partials/navigation.php:15 Controller/SubsonicController.php:221
 #: musicwidget.ts:57
 msgid "Folders"
 msgstr "Kansiot"
@@ -626,12 +634,12 @@ msgstr "Luo API-salasana"
 msgid "Generated {{ datetime }}"
 msgstr "Generoitu {{ datetime }}"
 
-#: js/app/controllers/playercontroller.js:646
+#: js/app/controllers/playercontroller.js:658
 #: templates/partials/sidebar/radiostationdetails.php:51
 msgid "Genre"
 msgstr "Genre"
 
-#: js/app/controllers/playercontroller.js:638
+#: js/app/controllers/playercontroller.js:650
 #: templates/partials/navigation.php:21
 #: templates/partials/sidebar/smartlistfilters.php:18 musicwidget.ts:58
 msgid "Genres"
@@ -760,8 +768,8 @@ msgstr "Tietoja"
 msgid "Internal server error"
 msgstr "Sisäinen virhe palvelimella"
 
-#: js/app/controllers/playercontroller.js:619
-#: js/app/controllers/playercontroller.js:641
+#: js/app/controllers/playercontroller.js:627
+#: js/app/controllers/playercontroller.js:653
 #: js/app/services/playlistfileservice.ts:131
 #: templates/partials/navigation.php:24 musicwidget.ts:61
 msgid "Internet radio"
@@ -877,8 +885,8 @@ msgstr "Muokattu"
 msgid "More than (x) days ago"
 msgstr "Yli (x) päivää sitten"
 
-#: templates/partials/views/settingsview.php:252 Dashboard/MusicWidget.php:41
-#: Settings/AdminSection.php:37
+#: templates/partials/views/settingsview.php:267 Dashboard/MusicWidget.php:41
+#: Settings/AdminSection.php:38
 msgid "Music"
 msgstr "Musiikki"
 
@@ -889,7 +897,7 @@ msgstr "Musiikkikirjasto"
 #: templates/partials/sidebar/albumdetails.php:44
 #: templates/partials/sidebar/artistdetails.php:61
 #: templates/partials/sidebar/radiostationdetails.php:74
-#: templates/partials/sidebar/trackdetails.php:71 Service/AdvSearchRules.php:78
+#: templates/partials/sidebar/trackdetails.php:77 Service/AdvSearchRules.php:78
 #: Service/AdvSearchRules.php:126 Service/AdvSearchRules.php:171
 msgid "MusicBrainz"
 msgstr "MusicBrainz"
@@ -962,8 +970,9 @@ msgstr "Suodattimia vastaavia kappaleita ei ole"
 msgid "Normal layout"
 msgstr "Normaali asettelu"
 
-#: js/app/factories/libraryfactory.ts:89 Controller/ScrobblerController.php:57
-#: Controller/ScrobblerController.php:98
+#: js/app/factories/libraryfactory.ts:89 Controller/ScrobblerController.php:63
+#: Controller/ScrobblerController.php:111
+#: Controller/ScrobblerController.php:137
 msgid "Not logged in"
 msgstr "Ei aktiivista istuntoa"
 
@@ -1030,8 +1039,8 @@ msgstr "Kappaleiden määrä"
 msgid "Number of tracks on albums"
 msgstr "Kappaleiden määrä albumeilla"
 
-#: js/app/controllers/playercontroller.js:664
-#: js/app/controllers/playercontroller.js:673
+#: js/app/controllers/playercontroller.js:676
+#: js/app/controllers/playercontroller.js:685
 msgid "Off"
 msgstr "Pois"
 
@@ -1093,11 +1102,11 @@ msgstr "Toista / Keskeytä"
 msgid "Playback rate"
 msgstr "Toistonopeus"
 
-#: js/app/controllers/playercontroller.js:334
+#: js/app/controllers/playercontroller.js:341
 msgid "Playback speed not adjustable for the current song"
 msgstr "Toistonopeutta ei voi säätää nykyiselle kappaleelle"
 
-#: js/app/controllers/playercontroller.js:647 Service/AdvSearchRules.php:74
+#: js/app/controllers/playercontroller.js:659 Service/AdvSearchRules.php:74
 #: Service/AdvSearchRules.php:75 Service/AdvSearchRules.php:122
 #: Service/AdvSearchRules.php:123 Service/AdvSearchRules.php:167
 #: Service/AdvSearchRules.php:168 playlisttabview.js:114 playlisttabview.js:137
@@ -1113,7 +1122,7 @@ msgstr "Soittolista vietiin tiedostoon {{ path }}"
 msgid "Playlist or folder not found"
 msgstr "Soittolista tai kansio ei löytynyt"
 
-#: templates/partials/views/settingsview.php:259
+#: templates/partials/views/settingsview.php:274
 msgid ""
 "Please report any bugs and issues to the <a href=\"{{issueTrackerUrl}}\" "
 "target=\"_blank\">issue tracker</a>"
@@ -1129,7 +1138,7 @@ msgstr "Podcast-kanava \"{{ title }}\" lisättiin"
 msgid "Podcast channels exported to file {{ path }}"
 msgstr "Podcast-kanavat vietiin tiedostoon {{ path }}"
 
-#: js/app/controllers/playercontroller.js:642
+#: js/app/controllers/playercontroller.js:654
 #: js/app/services/podcastservice.ts:172 templates/partials/navigation.php:32
 #: musicwidget.ts:62
 msgid "Podcasts"
@@ -1154,7 +1163,7 @@ msgstr "RSS-osoite"
 msgid "Radio station"
 msgstr "Radioasema"
 
-#: js/app/controllers/playercontroller.js:277
+#: js/app/controllers/playercontroller.js:284
 msgid "Radio station not found"
 msgstr "Radioasemaa ei löydy"
 
@@ -1218,7 +1227,7 @@ msgstr "Poista radioasema"
 msgid "Remove track from playlist"
 msgstr "Poista kappale soittolistalta"
 
-#: js/app/controllers/maincontroller.js:174
+#: js/app/controllers/maincontroller.js:176
 msgid "Remove unavailable files"
 msgstr "Poista tiedostot, jotka eivät ole saatavilla"
 
@@ -1226,7 +1235,7 @@ msgstr "Poista tiedostot, jotka eivät ole saatavilla"
 msgid "Rename"
 msgstr "Nimeä uudelleen"
 
-#: js/app/controllers/playercontroller.js:669
+#: js/app/controllers/playercontroller.js:681
 #: templates/partials/controls.php:73
 msgid "Repeat"
 msgstr "Kertaa"
@@ -1385,7 +1394,7 @@ msgstr "Näytä vähemmän…"
 msgid "Show more…"
 msgstr "Näytä enemmän…"
 
-#: js/app/controllers/playercontroller.js:663
+#: js/app/controllers/playercontroller.js:675
 #: templates/partials/controls.php:71
 msgid "Shuffle"
 msgstr "Sekoita"
@@ -1394,7 +1403,7 @@ msgstr "Sekoita"
 msgid "Similar to"
 msgstr "Samankaltaisia"
 
-#: js/app/controllers/playercontroller.js:640
+#: js/app/controllers/playercontroller.js:652
 #: templates/partials/navigation.php:41
 #: templates/partials/views/smartlistview.php:4
 msgid "Smart playlist"
@@ -1404,7 +1413,7 @@ msgstr "Älykäs soittolista"
 msgid "Smart playlist filters"
 msgstr "Älykkään soittolistan suotimet"
 
-#: js/app/controllers/playercontroller.js:470
+#: js/app/controllers/playercontroller.js:478
 msgid "Some not playable tracks were skipped."
 msgstr "Ohitettiin joitain sellaisia kappaleita, joita ei voi toistaa."
 
@@ -1464,14 +1473,14 @@ msgstr "Striimin URL"
 msgid "Strict"
 msgstr "Tiukka"
 
-#: templates/partials/views/settingsview.php:257
+#: templates/partials/views/settingsview.php:272
 msgid "Support the development of Music"
 msgstr "Tue Musiikin kehitystyötä"
 
 #: templates/partials/sidebar/albumdetails.php:41
 #: templates/partials/sidebar/artistdetails.php:47
 #: templates/partials/sidebar/radiostationdetails.php:71
-#: templates/partials/sidebar/trackdetails.php:68
+#: templates/partials/sidebar/trackdetails.php:74
 msgid "Tags"
 msgstr "Tunnisteet"
 
@@ -1479,7 +1488,7 @@ msgstr "Tunnisteet"
 msgid "Technical"
 msgstr "Tekniset tiedot"
 
-#: js/app/controllers/views/settingsviewcontroller.js:366
+#: js/app/controllers/views/settingsviewcontroller.js:390
 msgid "Text copied to clipboard"
 msgstr "Teksti kopioitiin leikepöydälle"
 
@@ -1572,11 +1581,12 @@ msgstr ""
 
 #: templates/partials/views/settingsview.php:228
 msgid ""
-"The server administrator can configure your server for scrobbling, see the "
-"<strong>Admin</strong> section below."
+"The server administrator can configure your server to enable scrobbling to "
+"{{service}}, see the <strong>Admin</strong> section below."
 msgstr ""
-"Palvelimen järjestelmänvalvoja voi määrittää palvelimesi scrobbling-"
-"toiminnon, katso alla oleva <strong>Ylläpito</strong>-osio."
+"Palvelimen järjestelmänvalvoja voi määrittää palvelimesi asetukset siten, "
+"että kuuntelut voidaan kirjata {{service}}-palveluun; katso alla oleva "
+"<strong>”Ylläpito”</strong>-osio."
 
 #: templates/partials/views/settingsview.php:81
 msgid "There is {{ $count }} previously scanned file which may have changed."
@@ -1631,9 +1641,9 @@ msgstr ""
 msgid "Total length"
 msgstr "Kokonaiskesto"
 
-#: js/app/controllers/playercontroller.js:676
+#: js/app/controllers/playercontroller.js:688
 #: templates/partials/sidebar/radiostationdetails.php:62
-#: templates/partials/sidebar/trackdetails.php:59
+#: templates/partials/sidebar/trackdetails.php:65
 msgid "Track"
 msgstr "Kappale"
 
@@ -1667,7 +1677,7 @@ msgid "URL"
 msgstr "URL"
 
 #: js/app/services/playlistfileservice.ts:48
-#: js/app/services/podcastservice.ts:61 Controller/ScrobblerController.php:48
+#: js/app/services/podcastservice.ts:61 Controller/ScrobblerController.php:54
 msgid "Unexpected error"
 msgstr "Odottamaton virhe"
 
@@ -1740,11 +1750,15 @@ msgstr "Käytetyt suotimet: {{ params }}"
 msgid "User interface"
 msgstr "Käyttöliittymä"
 
+#: templates/partials/views/settingsview.php:246
+msgid "User token"
+msgstr "Käyttäjän avain"
+
 #: templates/partials/views/settingsview.php:218
 msgid "Username:"
 msgstr "Käyttäjätunnus:"
 
-#: templates/partials/views/settingsview.php:238
+#: templates/partials/views/settingsview.php:253
 msgid ""
 "Users with administrator rights can find some server-wide settings of Music "
 "from <a href=\"{{adminUiUrl}}\" target=\"_blank\">Administrator settings</"
@@ -1755,8 +1769,8 @@ msgstr ""
 "Käyttäjät, joilla on ylläpitäjän oikeudet, voivat löytää joitakin Musiikki-"
 "sovelluksen palvelinkohtaisia asetuksia <a href=\"{{adminUiUrl}}\" "
 "target=\"_blank\">Ylläpitäjän asetuksista</a>. Lisää asetuksia on saatavilla "
-"lisäämällä tiettyjä avain-arvo-pareja tiedostoon <samp>{{filename}}</samp>. "
-"Käytettävissä olevat avaimet on kuvattu <a href=\"{{adminDocUrl}}\" "
+"lisäämällä määrättyjä avain-arvo-pareja tiedostoon <samp>{{filename}}</"
+"samp>. Käytettävissä olevat avaimet on kuvattu <a href=\"{{adminDocUrl}}\" "
 "target=\"_blank\">täällä</a>."
 
 #: templates/partials/sidebar/radiostationdetails.php:48
@@ -1793,13 +1807,15 @@ msgstr ""
 "tuomalla soittolistatiedoston, joka sisältää yhden tai useamman striimin "
 "URL:n."
 
-#: templates/partials/views/settingsview.php:230
+#: templates/partials/views/settingsview.php:237
 msgid ""
-"Your streams will be scrobbled to {{service}}. Click <strong>Disconnect</"
-"strong> to stop scrobbling."
+"Your plays will be scrobbled to the {{service}} account <a "
+"href=\"{{sessionLink}}\" target=\"_blank\">{{accountName}}</a>. Click "
+"<strong>Disconnect</strong> to stop scrobbling."
 msgstr ""
-"Streamisi scrobblataan palveluun {{service}}. Napsauta <strong>Katkaise "
-"yhteys</strong> lopettaaksesi scrobblaamisen."
+"Soittamasi kappaleet kirjataan {{service}}-tilille <a href=\"{{sessionLink}}"
+"\" target=\"_blank\">{{accountName}}</a>. Lopeta kirjaaminen napsauttamalla "
+"<strong>”Katkaise yhteys”</strong>."
 
 #: templates/partials/views/advancedsearchview.php:10
 msgid "albums"
@@ -1988,7 +2004,7 @@ msgstr "rajoittamaton"
 msgid "updates checked"
 msgstr "päivitykset tarkastettu"
 
-#: templates/partials/views/settingsview.php:253
+#: templates/partials/views/settingsview.php:268
 msgid "version history"
 msgstr "versiohistoria"
 
@@ -2040,7 +2056,7 @@ msgid_plural "{{ count }} genres"
 msgstr[0] "{{ count }} genre"
 msgstr[1] "{{ count }} genreä"
 
-#: js/app/controllers/maincontroller.js:170
+#: js/app/controllers/maincontroller.js:172
 msgid ""
 "{{ count }} previously scanned file is no longer available. Remove it from "
 "the collection?"
@@ -2083,67 +2099,72 @@ msgid "{{artist}} appears on albums"
 msgstr "{{artist}} esiintyy albumeilla"
 
 #: templates/partials/views/settingsview.php:226
-msgid "{{service}} Integration"
+msgid "{{service}} integration"
 msgstr "{{service}}-integraatio"
 
-#: Controller/ScrobblerController.php:51
+#: Controller/ScrobblerController.php:57
 msgid "Please contact your server administrator for assistance."
 msgstr "Ota yhteyttä palvelimen ylläpitäjään, jos tarvit apua."
 
-#: Controller/ScrobblerController.php:58
+#: Controller/ScrobblerController.php:64
 msgid "Please log in before attempting to authorize a scrobbler"
 msgstr "Kirjaudu sisään ennen kuin yrität valtuuttaa scrobblerin"
 
-#: Controller/ScrobblerController.php:66
+#: Controller/ScrobblerController.php:72
 msgid "Unknown Service"
 msgstr "Tuntematon palvelu"
 
-#: Controller/ScrobblerController.php:67 Controller/ScrobblerController.php:102
+#: Controller/ScrobblerController.php:73 Controller/ScrobblerController.php:115
+#: Controller/ScrobblerController.php:141
 #, php-format
 msgid "Unknown service %s"
 msgstr "Tuntematon palvelu %s"
 
-#: Controller/ScrobblerController.php:75
+#: Controller/ScrobblerController.php:83
 msgid "All Set!"
 msgstr "Kaikki valmista!"
 
-#: Controller/ScrobblerController.php:76
+#: Controller/ScrobblerController.php:84
 #, php-format
-msgid "Your streams will be scrobbled to %s."
-msgstr "Streamisi scrobblataan palveluun %s."
+msgid "Your plays will be scrobbled to %s."
+msgstr "Kuuntelusi kirjataan palveluun %s."
 
-#: Controller/ScrobblerController.php:79
+#: Controller/ScrobblerController.php:87
 msgid "Authentication failure"
 msgstr "Tunnistus epäonnistui"
 
-#: Controller/ScrobblerController.php:80
+#: Controller/ScrobblerController.php:88
 msgid "Please review the error message prior to trying again."
 msgstr "Tarkista virheilmoitus ennen kuin yrität uudelleen."
 
-#: Controller/ScrobblerController.php:107
+#: Controller/ScrobblerController.php:146
 msgid "Check the error log for details."
 msgstr "Tarkista lisätiedot virhelokista."
 
-#: Controller/SettingController.php:180
+#: Controller/SettingController.php:161
+msgid "(unknown)"
+msgstr "(tuntematon)"
+
+#: Controller/SettingController.php:175
 #, php-format
 msgid "Could not find Scrobbler with identifier '%s'"
 msgstr "Scrobbleria, jonka tunniste on '%s', ei löytynyt"
 
-#: Controller/SettingController.php:185
+#: Controller/SettingController.php:183
 #, php-format
 msgid "Unable to update config file. Error from Server: '%s'"
 msgstr "Asetustiedostoa ei voitu päivittää. Palvelimelta saatu virhe: '%s'"
 
-#: Controller/SettingController.php:189
+#: Controller/SettingController.php:187
 #, php-format
 msgid "Unexpected error. Error from server: '%s'"
 msgstr "Odottamaton virhe. Palvelimelta saatu virhe: '%s'"
 
-#: Db/Album.php:251
+#: Db/Album.php:261
 msgid "Unknown album"
 msgstr "Tuntematon albumi"
 
-#: Db/Artist.php:151
+#: Db/Artist.php:157
 msgid "Unknown artist"
 msgstr "Tuntematon esittäjä"
 
@@ -2379,7 +2400,7 @@ msgid_plural "%n Stars"
 msgstr[0] "%n Tähti"
 msgstr[1] "%n Tähteä"
 
-#: scrobble-getsession-result.php:21
+#: scrobble-getsession-result.php:26
 msgid "You can now close this window"
 msgstr "Voit nyt sulkea tämän ikkunan"
 
@@ -2390,40 +2411,50 @@ msgid ""
 "documented <a href=\"{url}\" target=\"_blank\">here</a>."
 msgstr ""
 "Lisää Musiikki-sovelluksen ylläpitoasetuksia voi määrittää lisäämällä "
-"tiettyjä avain-arvo-pareja tiedostoon <samp>{filename}</samp>. Käytettävissä "
-"olevat avaimet on kuvattu <a href=\"{url}\" target=\"_blank\">täällä</a>."
+"määrättyjä avain-arvo-pareja tiedostoon <samp>{filename}</samp>. "
+"Käytettävissä olevat avaimet on kuvattu <a href=\"{url}\" "
+"target=\"_blank\">täällä</a>."
 
-#: ScrobblersAdmin.ts:38
+#: ScrobblersAdmin.ts:54
+msgid ""
+"{service} does not require any server-wide keys or settings. Each user "
+"should set their user token in the Settings view of the Music app."
+msgstr ""
+"{service} ei vaadi palvelinkohtaisia avaimia tai asetuksia. Kunkin käyttäjän "
+"tulee määrittää oma käyttäjäavaimensa Musiikki-sovelluksen Asetukset-"
+"näkymässä."
+
+#: ScrobblersAdmin.ts:65
 msgid "API Key"
 msgstr "API-avain"
 
-#: ScrobblersAdmin.ts:39
+#: ScrobblersAdmin.ts:66
 msgid "API Secret"
 msgstr "API-salaisuus"
 
-#: ScrobblersAdmin.ts:51
+#: ScrobblersAdmin.ts:79
 msgid "Show API Secret"
 msgstr "Näytä API-salaisuus"
 
-#: ScrobblersAdmin.ts:56
+#: ScrobblersAdmin.ts:84
 msgid "Update API credentials for {service}"
 msgstr "Päivitä palvelun {service} API-tunnukset"
 
-#: ScrobblersAdmin.ts:99
+#: ScrobblersAdmin.ts:124
 msgid "Updated {service} credentials!"
 msgstr "Päivitettiin palvelun {service} tunnukset!"
 
-#: ScrobblersAdmin.ts:129
+#: ScrobblersAdmin.ts:154
 msgid "Scrobbler Configuration"
 msgstr "Scrobbler-asetukset"
 
-#: ScrobblersAdmin.ts:132
+#: ScrobblersAdmin.ts:157
 msgid ""
 "Configure API connection to begin scrobbling. Check the <a target=\"_blank\" "
 "href=\"{url}\">documentation</a> for more details."
 msgstr ""
-"Konfiguroi API-yhteys aloittaaksesi scrobblaamisen. Katso lisätietoa <a "
-"target=\"_blank\" href=\"{url}\">dokumentaatiosta</a>."
+"Määritä API-yhteys kirjataksesi kuunteluja ulkoiseen palveluun. Katso "
+"lisätietoa <a target=\"_blank\" href=\"{url}\">dokumentaatiosta</a>."
 
 #: musicwidget.ts:54
 msgid "Album artists"
