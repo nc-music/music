@@ -79,6 +79,7 @@ class ScrobblerController extends Controller {
 			$sessionName = $scrobbler->createSession($token ?? '', $this->userId);
 			$params['success'] = true;
 			$params['name'] = $sessionName;
+			$params['link'] = $scrobbler->getApiSessionLink($this->userId) ?: '';
 			$params['headline'] = $this->l10n->t('All Set!');
 			$params['instructions'] = $this->l10n->t('Your streams will be scrobbled to %s.', [$scrobbler->getName()]);
 			$params['getsession_response'] = '';
@@ -104,6 +105,7 @@ class ScrobblerController extends Controller {
 	public function createSession(?string $serviceIdentifier, ?string $token): JSONResponse {
 		$error = null;
 		$sessionName = null;
+		$sessionLink = null;
 
 		if (!$this->userId) {
 			$error = $this->l10n->t('Not logged in');
@@ -114,6 +116,7 @@ class ScrobblerController extends Controller {
 			} else {
 				try {
 					$sessionName = $scrobbler->createSession($token ?? '', $this->userId);
+					$sessionLink = $scrobbler->getApiSessionLink($this->userId);
 				} catch (\Exception $t) {
 					$error = $t->getMessage();
 				}
@@ -121,7 +124,7 @@ class ScrobblerController extends Controller {
 		}
 
 		return ($error === null)
-			? new JSONResponse(['success' => true, 'name' => $sessionName])
+			? new JSONResponse(['success' => true, 'name' => $sessionName, 'link' => $sessionLink])
 			: new JSONResponse(['error' => ['message' => $error]]);
 	}
 

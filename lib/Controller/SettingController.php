@@ -159,6 +159,7 @@ class SettingController extends Controller {
 				'tokenRequestUrl'  => $scrobbler->getTokenRequestUrl(),
 				'hasSession'       => $scrobbler->getApiSession($this->user()) !== null,
 				'sessionName'      => $scrobbler->getApiSessionName($this->user()) ?: $this->l10n->t('(unknown)'),
+				'sessionLink'      => $scrobbler->getApiSessionLink($this->user()) ?: 'https://github.com/nc-music/music/wiki/Setting-up-Last.fm-connection#4-link-to-the-attached-account',
 			];
 		}
 

@@ -79,6 +79,8 @@ abstract class ExternalScrobbler implements IScrobbler {
 		return $name;
 	}
 
+	public abstract function getApiSessionLink(string $userId) : ?string;
+
 	public function getName() : string {
 		return $this->name;
 	}

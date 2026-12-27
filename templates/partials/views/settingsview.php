@@ -234,8 +234,12 @@
 			<p ng-show="scrobbler.configured && !scrobbler.hasSession && scrobbler.manualTokenEntry" translate translate-params-service="scrobbler.service">
 				Enter your {{service}} user token to scrobble your streams.
 			</p>
-			<p ng-show="scrobbler.configured && scrobbler.hasSession" translate translate-params-service="scrobbler.service" translate-params-account-name="scrobbler.sessionName">
-				Your streamings will be scrobbled to the {{service}} account "{{accountName}}". Click <strong>Disconnect</strong> to stop scrobbling.
+			<p ng-show="scrobbler.configured && scrobbler.hasSession" translate
+				translate-params-service="scrobbler.service"
+				translate-params-account-name="scrobbler.sessionName"
+				translate-params-session-link="scrobbler.sessionLink"
+			>
+				Your streamings will be scrobbled to the {{service}} account <a href="{{sessionLink}}" target="_blank">{{accountName}}</a>. Click <strong>Disconnect</strong> to stop scrobbling.
 			</p>
 		</div>
 		<input type="password" ng-show="scrobbler.configured && !scrobbler.hasSession && scrobbler.manualTokenEntry"

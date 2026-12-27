@@ -14,6 +14,10 @@ window.addEventListener('DOMContentLoaded', () => {
 	const appData = document.querySelector('#app-content')?.dataset;
 	if (appData) {
 		const bc = new BroadcastChannel(appData.identifier + '-scrobble-session-result');
-		bc.postMessage({success: Boolean(appData.result), name: appData.name});
+		bc.postMessage({
+			success: Boolean(appData.result),
+			name: appData.name,
+			link: appData.link
+		});
 	}
 });

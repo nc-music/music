@@ -65,6 +65,11 @@ class LastfmScrobbler extends ExternalScrobbler {
 		return $sessionName;
 	}
 
+	public function getApiSessionLink(string $userId) : ?string {
+		$name = $this->getApiSessionName($userId);
+		return ($name === null) ? null : "https://www.last.fm/user/$name";
+	}
+
 	public function recordTrackPlayed(Track $track, string $client, ?\DateTime $timeOfPlay = null) : void {
 		$timeOfPlay = $timeOfPlay ?? new \DateTime();
 		$userId = $track->getUserId();

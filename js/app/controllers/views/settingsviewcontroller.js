@@ -338,6 +338,7 @@ angular.module('Music').controller('SettingsViewController', [
 								if (data?.success === true) {
 									scrobbler.hasSession = true;
 									scrobbler.sessionName = data.name;
+									scrobbler.sessionLink = data.link;
 								} else {
 									errHandler(data.error);
 								}
@@ -351,6 +352,7 @@ angular.module('Music').controller('SettingsViewController', [
 							$timeout(() => {
 								scrobbler.hasSession = e.data.success;
 								scrobbler.sessionName = e.data.name;
+								scrobbler.sessionLink = e.data.link;
 							});
 						};
 					}

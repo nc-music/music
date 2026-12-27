@@ -50,6 +50,11 @@ class ListenBrainzScrobbler extends ExternalScrobbler {
 		return $accountName;
 	}
 
+	public function getApiSessionLink(string $userId) : ?string {
+		$name = $this->getApiSessionName($userId);
+		return ($name === null) ? null : "https://listenbrainz.org/user/$name";
+	}
+
 	public function recordTrackPlayed(Track $track, string $client, ?\DateTime $timeOfPlay = null) : void {
 		$timestamp = $timeOfPlay ? $timeOfPlay->getTimestamp() : \time();
 		$this->submitListen('single', $track, $client, $timestamp);
