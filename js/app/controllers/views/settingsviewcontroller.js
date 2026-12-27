@@ -327,14 +327,16 @@ angular.module('Music').controller('SettingsViewController', [
 		function setupScrobblerActions(scrobblers) {
 			scrobblers.forEach(function (scrobbler) {
 				scrobbler.connectScrobbleSession = function() {
+					scrobbler.errorMessage = null;
 					if (scrobbler.manualTokenEntry) {
 						const errHandler = function(error) {
-							const errMsg = gettextCatalog.getString('Failed to connect scrobbling session.');
-							OCA.Music.Dialogs.showNotification(errMsg + ' ' + error.message);
+							scrobbler.errorMessage = gettextCatalog.getString('Failed to connect scrobbling session.') + ' ' + error.message;
 						};
+						scrobbler.busy = true;
 						Restangular.all('scrobbler/createSession')
 							.post({serviceIdentifier: scrobbler.identifier, token: scrobbler.token})
 							.then((data) => {
+								scrobbler.busy = false;
 								if (data?.success === true) {
 									scrobbler.hasSession = true;
 									scrobbler.sessionName = data.name;
@@ -343,6 +345,7 @@ angular.module('Music').controller('SettingsViewController', [
 									errHandler(data.error);
 								}
 							}, (error) => {
+								scrobbler.busy = false;
 								errHandler(error);
 							});
 					} else {
@@ -360,20 +363,23 @@ angular.module('Music').controller('SettingsViewController', [
 
 				scrobbler.clearScrobbleSession = function() {
 					const errHandler = function(error) {
-						const errMsg = gettextCatalog.getString('Failed to clear scrobbling session.');
-						OCA.Music.Dialogs.showNotification(
-							errMsg + ' ' + error.message
-						);
+						scrobbler.errorMessage = gettextCatalog.getString('Failed to clear scrobbling session.') + ' ' + error.message;
 					};
+					scrobbler.busy = true;
+					scrobbler.errorMessage = null;
 					Restangular.all('scrobbler/clearSession')
 						.post({serviceIdentifier: scrobbler.identifier})
 						.then(function(data) {
+							scrobbler.busy = false;
 							if (data?.success === true) {
 								scrobbler.hasSession = false;
 							} else {
 								errHandler(data.error);
 							}
-						}, errHandler);
+						}, (error) => {
+							scrobbler.busy = false;
+							errHandler(error);
+						});
 				};
 			});
 		}

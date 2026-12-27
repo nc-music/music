@@ -9,7 +9,7 @@
 		<div class="icon-loading-small operation-in-progress" ng-show="pathChangeOngoing"></div>
 		<input type="text" id="music-path" ng-class="{ 'invisible': pathChangeOngoing }"
 			ng-model="settings.path" ng-click="selectPath()"/>
-		<span style="color:red" ng-show="errorPath" translate>Failed to save the music collection path</span>
+		<span class="error-text" ng-show="errorPath" translate>Failed to save the music collection path</span>
 		<p><em translate>This setting specifies the folder which will be scanned for music.</em></p>
 		<p><em translate>Note: When the path is changed, any previously scanned files outside the new path are removed from the collection and any playlists.</em></p>
 	</div>
@@ -44,7 +44,7 @@
 				<td class="key-action"></td>
 			</tr>
 		</table>
-		<span style="color:red" ng-show="errorIgnoredPaths" translate>Failed to save the ignored paths</span>
+		<span class="error-text" ng-show="errorIgnoredPaths" translate>Failed to save the ignored paths</span>
 	</div>
 	<div>
 		<div class="label-container">
@@ -52,7 +52,7 @@
 		</div>
 		<input type="checkbox" id="scan-metadata-toggle" ng-model="settings.scanMetadata"/>
 		<div class="icon-loading-small operation-in-progress" ng-show="savingScanMetadata"></div>
-		<span style="color:red" ng-show="errorScanMetadata" translate>Failed to save the setting</span>
+		<span class="error-text" ng-show="errorScanMetadata" translate>Failed to save the setting</span>
 		<p><em translate>Many features of the Music app are based on the metadata stored in the audio files. However, scanning this data may consume a lot of time on some systems using external storage. When disabled, the library structure is built based on the file and folder names only.</em></p>
 		<p><em translate>Changes on this setting take effect only upon rescan of the library.</em></p>
 	</div>
@@ -211,7 +211,7 @@
 		<input type="text" id="music-ampache-description" ng-model="ampacheDescription"
 			placeholder="{{ 'Description (e.g. App name)' | translate }}" on-enter="addAPIKey()"/>
 		<button translate ng-click="addAPIKey()">Generate API password</button>
-		<span style="color:red" ng-show="errorAmpache" translate>Failed to generate new Ampache/Subsonic password</span>
+		<span class="error-text" ng-show="errorAmpache" translate>Failed to generate new Ampache/Subsonic password</span>
 		<div id="music-password-info" class="info" ng-show="ampachePassword">
 			<span translate>Use the following credentials to connect to this Ampache/Subsonic instance.</span>
 			<dl>
@@ -222,7 +222,7 @@
 			</dl>
 		</div>
 	</div>
-	<div ng-repeat="scrobbler in settings.scrobblers">
+	<div class="scrobbler-controls" ng-repeat="scrobbler in settings.scrobblers">
 		<h2 translate translate-params-service="scrobbler.service">{{service}} integration</h2>
 		<div>
 			<p ng-hide="scrobbler.configured" translate translate-params-service="scrobbler.service">
@@ -244,8 +244,10 @@
 		</div>
 		<input type="password" ng-show="scrobbler.configured && !scrobbler.hasSession && scrobbler.manualTokenEntry"
 			ng-model="scrobbler.token" placeholder="{{ 'User token' | translate }}" on-enter="scrobbler.connectScrobbleSession()"/>
-		<button ng-show="scrobbler.configured" ng-disabled="scrobbler.hasSession || (scrobbler.manualTokenEntry && !scrobbler.token)" ng-click="scrobbler.connectScrobbleSession()" translate>Connect</button>
-		<button ng-show="scrobbler.configured" ng-disabled="!scrobbler.hasSession" ng-click="scrobbler.clearScrobbleSession()" translate>Disconnect</button>
+		<button ng-show="scrobbler.configured" ng-disabled="scrobbler.hasSession || scrobbler.busy || (scrobbler.manualTokenEntry && !scrobbler.token)" ng-click="scrobbler.connectScrobbleSession()" translate>Connect</button>
+		<button ng-show="scrobbler.configured" ng-disabled="!scrobbler.hasSession || scrobbler.busy" ng-click="scrobbler.clearScrobbleSession()" translate>Disconnect</button>
+		<div class="icon-loading-small operation-in-progress" ng-show="scrobbler.busy"></div>
+		<span class="error-text" ng-show="scrobbler.errorMessage">{{ scrobbler.errorMessage }}</span>
 	</div>
 
 	<h2 translate>Admin</h2>

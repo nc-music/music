@@ -33,6 +33,11 @@
 	display: inline-block;
 }
 
+#music-user .error-text {
+	color: red;
+	font-weight: bold;
+}
+
 #music-user a:not(.icon),
 #music-user .warning a {
 	font-weight: normal !important; /* use !important to override the core style within .warning */
@@ -229,8 +234,9 @@
 	overflow-wrap: break-word;
 }
 
-#music-user input[type="text"] {
-	max-width: 330px;
+#music-user input[type="text"],
+#music-user input[type="password"] {
+	max-width: 360px;
 	width: 100%;
 }
 
