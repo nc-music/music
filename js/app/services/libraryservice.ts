@@ -120,6 +120,10 @@ export interface SearchResult<T> {
 }
 
 const DIACRITIC_REG_EXP = /[\u0300-\u036f]/g;
+const APOSTROPHE_REG_EXP = /[\u2018\u2019\u201A\u201B\u2032\u2035]/g;
+const QUOTE_REG_EXP = /[\u201C\u201D\u201E\u201F\u2033\u2036]/g;
+const DASH_REG_EXP = /[\u2010\u2011\u2012\u2013\u2014\u2015]/g;
+const SPACE_REG_EXP = /[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000]/g;
 
 export class LibraryService {
 	#ignoredArticles : string[] = OCP.InitialState.loadState('music', 'ignored_articles', []);
@@ -346,6 +350,12 @@ export class LibraryService {
 			if ('normalize' in String.prototype) {
 				str = str.normalize('NFD').replace(DIACRITIC_REG_EXP, '');
 			}
+
+			// Convert various Unicode punctuation characters to their ASCII equivalents to make the search more forgiving
+			str = str.replace(APOSTROPHE_REG_EXP, '\'');
+			str = str.replace(QUOTE_REG_EXP, '"');
+			str = str.replace(DASH_REG_EXP, '-');
+			str = str.replace(SPACE_REG_EXP, ' ');
 		}
 
 		return str;
